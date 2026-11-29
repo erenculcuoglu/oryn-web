@@ -1,0 +1,14 @@
+---
+import type { JsonLdNode } from '@/lib/seo';
+
+interface Props {
+  schema: JsonLdNode | readonly JsonLdNode[];
+}
+
+const { schema } = Astro.props;
+const schemas = Array.isArray(schema) ? schema : [schema];
+---
+
+{schemas.map((node) => (
+  <script type="application/ld+json" set:html={JSON.stringify(node)} />
+))}

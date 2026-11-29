@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://oryn.ai/sitemap-index.xml
+
+# AI / LLM discovery guide
+# https://oryn.ai/llms.txt
+# https://oryn.ai/llms-full.txt

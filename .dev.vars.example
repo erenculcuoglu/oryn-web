@@ -1,0 +1,17 @@
+# Copy to .dev.vars for local Cloudflare Workers preview/dev, or configure
+# in production with `wrangler secret put <NAME>`.
+#
+# At least one real delivery destination (DEMO_WEBHOOK_URL or RESEND_API_KEY + DEMO_TO_EMAIL)
+# MUST be configured in production. Without one, POST /api/demo fails closed (HTTP 503)
+# so visitors never receive a false confirmation.
+
+# Option 1: Forward JSON demo submissions to Slack, Zapier, Make, HubSpot, or an internal API
+# DEMO_WEBHOOK_URL="https://hooks.slack.com/services/..."
+
+# Option 2: Deliver demo requests by email via Resend
+# RESEND_API_KEY="re_..."
+# DEMO_TO_EMAIL="sales@oryn.ai"
+# DEMO_FROM_EMAIL="Oryn Demo <noreply@oryn.ai>"
+
+# Local testing ONLY (never set in production): logs submissions to console
+# DEMO_ALLOW_LOCAL_LOG="true"

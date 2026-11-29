@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="40" viewBox="0 0 127 40" fill="none" role="img" aria-labelledby="oryn-title">
+  <title id="oryn-title">Oryn</title>
+  <path d="M25.9 6.2A15 15 0 1 0 34.8 22.4" stroke="#739EFF" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="12.4" cy="26.5" r="2.1" fill="#739EFF"/>
+  <circle cx="19.7" cy="20.2" r="2.45" fill="#AFC9FF"/>
+  <circle cx="27" cy="13.9" r="2.9" fill="#F0F5FF"/>
+  <g stroke="#F0F5FF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="58.6" cy="19.2" r="10.1"/>
+    <path d="M75.6 29.3V14.1m0 6.6c0-4.1 2.4-6.6 6.7-6.6"/>
+    <path d="m87 14.1 6.4 15.1m6.6-15.1-7.5 17.6c-1.1 2.5-2.4 3.4-5 3.4"/>
+    <path d="M107.1 29.3V14.1m0 6.2c0-4 2.6-6.2 6-6.2s5.6 2.2 5.6 5.9v9.3"/>
+  </g>
+</svg>

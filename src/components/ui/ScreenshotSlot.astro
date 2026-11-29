@@ -1,0 +1,61 @@
+---
+interface Props {
+  slotId: string;
+  filename: string;
+  title: string;
+  aspectHint?: string;
+  isSampleData?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
+}
+
+const {
+  slotId,
+  filename,
+  title,
+  aspectHint = '16:10 · 1440×900',
+  isSampleData = true,
+  imageSrc,
+  imageAlt = title,
+} = Astro.props;
+---
+
+<figure
+  id={`slot-${slotId}`}
+  data-screenshot-slot={slotId}
+  data-screenshot-file={filename}
+  data-screenshot-aspect={aspectHint}
+  class="m-0 overflow-hidden rounded-xl border border-line-strong bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.05),0_12px_32px_-16px_rgba(15,23,42,0.12)]"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-muted px-4 py-2.5">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="flex items-center gap-1.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+      </span>
+      <span class="truncate font-mono text-xs font-medium text-ink-secondary">
+        {title}
+      </span>
+    </div>
+    {isSampleData && (
+      <span class="inline-flex items-center rounded-full sample-label px-2.5 py-0.5 text-[11px] font-semibold">
+        Sample data
+      </span>
+    )}
+  </div>
+
+  <div class="bg-surface">
+    {imageSrc ? (
+      <img
+        src={imageSrc}
+        alt={imageAlt}
+        loading="lazy"
+        decoding="async"
+        class="block w-full h-auto"
+      />
+    ) : (
+      <slot />
+    )}
+  </div>
+</figure>

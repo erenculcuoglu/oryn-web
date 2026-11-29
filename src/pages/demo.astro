@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DemoForm from '@/components/interactive/DemoForm';
+import { breadcrumbSchema } from '@/lib/seo';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Request a Demo', path: '/demo' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Request a Demo — Bring Your Team’s Real Question"
+  description="Schedule a focused Oryn walkthrough. Share an optional business question your team is trying to answer so we can start on your real agenda."
+  schemas={schemas}
+>
+  <section class="py-14 sm:py-20 oryn-light-glow">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <nav aria-label="Breadcrumb" class="mb-6 text-xs text-ink-muted">
+        <ol class="flex items-center gap-2 list-none p-0 m-0">
+          <li><a href="/" class="hover:text-ink no-underline text-ink-muted">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-semibold text-ink">Request a Demo</li>
+        </ol>
+      </nav>
+
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-trace">
+            Guided Walkthrough
+          </p>
+          <h1 id="demo-page-heading" class="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+            What question is your team trying to answer?
+          </h1>
+          <p class="text-base leading-relaxed text-ink-secondary">
+            Tell us who you are and, if you’d like, drop in one question from your weekly review.
+            Our team will tailor the session around how Oryn handles that investigation — from
+            metric definition to follow-up breakdown and table access rules.
+          </p>
+
+          <div class="rounded-2xl border border-line bg-surface p-5 space-y-3 text-sm">
+            <h2 class="text-sm font-bold text-ink">What we cover in 25 minutes</h2>
+            <ul class="space-y-2 text-ink-secondary pl-5 m-0">
+              <li>Tracing a real executive question across two periods and drilling into drivers.</li>
+              <li>How company metrics like Net Sales are defined once and shared across assistants.</li>
+              <li>MySQL, SQL Server, and MCP connection setup with per-assistant table scoping.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-surface-muted/70 p-5 space-y-2 text-xs text-ink-secondary">
+            <p class="font-semibold text-ink">Examples teams often bring:</p>
+            <ul class="space-y-1.5 pl-4 m-0">
+              <li>“Which customers placed fewer orders this quarter?”</li>
+              <li>“Which accounts are driving overdue receivables?”</li>
+              <li>“Which tables can our sales assistant read without exposing finance ledgers?”</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-line-strong bg-surface p-6 shadow-sm sm:p-8">
+            <DemoForm client:idle headingId="demo-page-heading" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

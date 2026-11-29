@@ -1,0 +1,466 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ScreenshotSlot from '@/components/ui/ScreenshotSlot.astro';
+import FaqAccordion from '@/components/ui/FaqAccordion.astro';
+import { NET_SALES_DEFINITION } from '@/data/analysis';
+import { SAMPLE_ACCESS_MATRIX } from '@/data/connections';
+import { FAQS } from '@/data/product';
+import { breadcrumbSchema, faqPageSchema, softwareApplicationSchema } from '@/lib/seo';
+
+const schemas = [
+  softwareApplicationSchema(),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Product', path: '/product' },
+  ]),
+  faqPageSchema(FAQS),
+];
+---
+
+<BaseLayout
+  title="Product — How Oryn Investigates & Governs Company Data"
+  description="See how Oryn connects natural-language investigations, company business definitions, role-specific assistants, and table-level access control."
+  schemas={schemas}
+>
+  <!-- Page Header -->
+  <section class="border-b border-line oryn-dark oryn-sky py-14 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 text-xs text-ink-muted">
+        <ol class="flex items-center gap-2 list-none p-0 m-0">
+          <li><a href="/" class="hover:text-ink no-underline text-ink-muted">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-semibold text-ink">Product</li>
+        </ol>
+      </nav>
+      <div class="max-w-3xl space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-trace">
+          Product Architecture &amp; Governance
+        </p>
+        <h1 class="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+          One workflow for business questions and data governance
+        </h1>
+        <p class="text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Managers see transparent answers they can trace with follow-up questions. IT and data
+          leads see exactly which tables an assistant can read and where company metric definitions
+          are maintained.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+          <a href="#investigation" class="rounded-full border border-line-strong bg-surface px-3.5 py-2 text-ink no-underline hover:bg-surface-muted">
+            1. Investigation flow
+          </a>
+          <a href="#definitions" class="rounded-full border border-line-strong bg-surface px-3.5 py-2 text-ink no-underline hover:bg-surface-muted">
+            2. Business definitions
+          </a>
+          <a href="#assistants" class="rounded-full border border-line-strong bg-surface px-3.5 py-2 text-ink no-underline hover:bg-surface-muted">
+            3. Role-specific assistants
+          </a>
+          <a href="#governance" class="rounded-full border border-line-strong bg-surface px-3.5 py-2 text-ink no-underline hover:bg-surface-muted">
+            4. Connections &amp; access
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. SEQUENTIAL INVESTIGATION FLOW -->
+  <section id="investigation" class="border-b border-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-10">
+      <div class="max-w-2xl space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-wider text-trace">
+          01 · Natural-Language Investigation
+        </p>
+        <h2 class="text-3xl font-bold text-ink">
+          Question, investigation step, answer, and follow-up — side by side
+        </h2>
+        <p class="text-base text-ink-secondary">
+          Every answer stays auditable. Before trusting a figure in a leadership meeting, a manager
+          can inspect which tables were consulted, which metric definition was applied, and immediately
+          narrow into the next question.
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-4">
+        <div class="rounded-xl border border-line bg-surface p-5 space-y-2">
+          <span class="font-mono text-xs font-bold text-ink-muted">01 · QUESTION</span>
+          <h3 class="text-base font-bold text-ink">Ask in business terms</h3>
+          <p class="text-sm text-ink-secondary">
+            “Which region had the largest drop in net sales in November compared to October?”
+          </p>
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5 space-y-2">
+          <span class="font-mono text-xs font-bold text-ink-muted">02 · CONTEXT STEP</span>
+          <h3 class="text-base font-bold text-ink">Apply governed rules</h3>
+          <p class="text-sm text-ink-secondary">
+            Resolves <code class="font-mono text-xs text-ink">Net Sales</code> from glossary, scopes to{' '}
+            <code class="font-mono text-xs text-ink">sales.orders</code> &amp;{' '}
+            <code class="font-mono text-xs text-ink">finance.credit_memos</code>.
+          </p>
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5 space-y-2">
+          <span class="font-mono text-xs font-bold text-ink-muted">03 · ANSWER</span>
+          <h3 class="text-base font-bold text-ink">Compare clearly</h3>
+          <p class="text-sm text-ink-secondary">
+            Returns all four regions in USD for Oct–Nov 2025, highlighting West Region (-$300K, -25%).
+          </p>
+        </div>
+        <div class="rounded-xl border border-trace-line bg-trace-soft/60 p-5 space-y-2">
+          <span class="font-mono text-xs font-bold text-trace">04 · FOLLOW-UP</span>
+          <h3 class="text-base font-bold text-ink">Trace the cause</h3>
+          <p class="text-sm text-ink-secondary">
+            “How much of the West Region drop comes from the top three customers?” — inherits same period &amp; metric.
+          </p>
+        </div>
+      </div>
+
+      <ScreenshotSlot
+        slotId="product-investigation-flow"
+        filename="product-investigation-flow.png"
+        title="Oryn · Investigation Thread (Question → Steps → Follow-Up)"
+        aspectHint="16:9 · 1600×900"
+      >
+        <div class="grid divide-y divide-line lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <!-- Thread view -->
+          <div class="lg:col-span-8 p-6 space-y-5">
+            <div class="rounded-xl border border-line bg-surface-muted/60 p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                Prompt · Sales Assistant
+              </p>
+              <p class="mt-1 text-sm font-semibold text-ink">
+                Which region had the largest drop in net sales in November compared to October?
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-line p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-ink">Investigation steps verified</span>
+                <span class="font-mono text-emerald-700">3 checks passed</span>
+              </div>
+              <ol class="space-y-1.5 text-xs text-ink-secondary font-mono pl-4 m-0">
+                <li>Resolved metric: Net Sales (Owner: Finance &amp; RevOps)</li>
+                <li>Applied period: 2025-10-01..2025-10-31 vs 2025-11-01..2025-11-30 (USD)</li>
+                <li>Queried scoped tables: sales.orders, sales.order_items, finance.credit_memos, core.regions</li>
+              </ol>
+            </div>
+
+            <div class="rounded-xl border border-trace-line bg-trace-soft/70 p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-trace">
+                Follow-up in same thread
+              </p>
+              <p class="mt-1 text-sm font-semibold text-ink">
+                How much of the drop in West Region comes from the top three customers?
+              </p>
+              <p class="mt-1.5 text-xs text-ink-secondary tabular-nums">
+                Top 3 customers account for <strong class="text-trace">-$248K (82.7%)</strong> of
+                West Region’s -$300K change: Northstar Supply Co. (-$124K), Harborline Retail (-$82K),
+                Pacific Crest Goods (-$42K).
+              </p>
+            </div>
+          </div>
+
+          <!-- Context sidebar -->
+          <div class="lg:col-span-4 bg-surface-muted/40 p-6 space-y-4 text-xs">
+            <p class="font-semibold uppercase tracking-wider text-ink-muted">Active Context</p>
+            <div class="space-y-2.5">
+              <div class="rounded-lg border border-line bg-surface p-3">
+                <p class="text-ink-muted">Assistant</p>
+                <p class="font-semibold text-ink mt-0.5">Sales Assistant</p>
+              </div>
+              <div class="rounded-lg border border-line bg-surface p-3">
+                <p class="text-ink-muted">Metric Definition</p>
+                <p class="font-mono font-semibold text-ink mt-0.5">Net Sales (v2.4)</p>
+              </div>
+              <div class="rounded-lg border border-line bg-surface p-3">
+                <p class="text-ink-muted">Source Connection</p>
+                <p class="font-mono text-ink mt-0.5">MySQL · prod_analytics_ro</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ScreenshotSlot>
+    </div>
+  </section>
+
+  <!-- 2. BUSINESS DEFINITIONS -->
+  <section id="definitions" class="border-b border-line bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand">
+            02 · Business Definitions &amp; Glossary
+          </p>
+          <h2 class="text-3xl font-bold text-ink">
+            Who defines Net Sales — and where is it managed?
+          </h2>
+          <p class="text-base text-ink-secondary leading-relaxed">
+            Data and finance owners maintain company terms, metric formulas, and table relationships
+            in one shared glossary. Every assistant references the same definition, preventing
+            conflicting numbers across teams.
+          </p>
+          <dl class="space-y-3 pt-2 text-sm">
+            <div class="rounded-xl border border-line bg-canvas p-4">
+              <dt class="font-semibold text-ink">Single source of business logic</dt>
+              <dd class="mt-1 text-ink-secondary">
+                Define exclusions like canceled orders, test accounts, and tax once instead of
+                repeating prompts.
+              </dd>
+            </div>
+            <div class="rounded-xl border border-line bg-canvas p-4">
+              <dt class="font-semibold text-ink">Visible ownership &amp; review history</dt>
+              <dd class="mt-1 text-ink-secondary">
+                Every metric displays its owner (for example, Finance &amp; RevOps) and which
+                assistants inherit it.
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ScreenshotSlot
+            slotId="product-metric-definition"
+            filename="product-metric-definition.png"
+            title="Oryn Admin · Business Definitions / Glossary Editor"
+            aspectHint="16:10 · 1440×900"
+          >
+            <div class="p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+                <div>
+                  <span class="font-mono text-xs text-ink-muted">METRIC · ID: net_sales</span>
+                  <h3 class="text-lg font-bold text-ink">{NET_SALES_DEFINITION.name}</h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="rounded-md border border-line bg-surface-muted px-2.5 py-1 font-medium text-ink">
+                    Owner: {NET_SALES_DEFINITION.owner}
+                  </span>
+                  <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-semibold text-emerald-800">
+                    Active
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+                  SQL Expression / Calculation Rule
+                </p>
+                <pre class="m-0 overflow-x-auto rounded-lg bg-slate-950 p-3.5 font-mono text-xs text-slate-100"><code>{NET_SALES_DEFINITION.formula}</code></pre>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2 text-xs">
+                <div class="rounded-lg border border-line p-3.5 space-y-1.5">
+                  <p class="font-semibold text-ink">Inclusions</p>
+                  <ul class="space-y-1 text-ink-secondary pl-4 m-0">
+                    {NET_SALES_DEFINITION.inclusions.map((inc) => (
+                      <li>{inc}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="rounded-lg border border-line p-3.5 space-y-1.5">
+                  <p class="font-semibold text-ink">Exclusions</p>
+                  <ul class="space-y-1 text-ink-secondary pl-4 m-0">
+                    {NET_SALES_DEFINITION.exclusions.map((exc) => (
+                      <li>{exc}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs">
+                <span class="text-ink-muted">Bound assistants:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  {NET_SALES_DEFINITION.usedBy.map((assistant) => (
+                    <span class="rounded-full border border-line-strong bg-surface-muted px-2.5 py-0.5 font-semibold text-ink">
+                      {assistant}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </ScreenshotSlot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ROLE-SPECIFIC ASSISTANTS -->
+  <section id="assistants" class="border-b border-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-trace">
+            03 · Role-Specific Assistants
+          </p>
+          <h2 class="text-3xl font-bold text-ink">
+            Give every team a focused starting point
+          </h2>
+          <p class="text-base text-ink-secondary leading-relaxed">
+            Instead of dropping every employee into an unguided blank prompt over the whole database,
+            create dedicated assistants for Sales, Finance, and Operations — each with curated
+            starter questions, domain instructions, and explicit table boundaries.
+          </p>
+          <ul class="space-y-2.5 text-sm text-ink-secondary pl-5">
+            <li><strong class="text-ink">Starter questions:</strong> Reflect the team’s real weekly agenda.</li>
+            <li><strong class="text-ink">Instructions:</strong> Encode fiscal periods, default currency, and escalation rules.</li>
+            <li><strong class="text-ink">Scoped tables:</strong> Limit queries strictly to relevant schemas.</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ScreenshotSlot
+            slotId="product-assistant-config"
+            filename="product-assistant-config.png"
+            title="Oryn Admin · Assistant Configuration / Sales Assistant"
+            aspectHint="16:10 · 1440×900"
+          >
+            <div class="p-6 space-y-5 text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+                <div>
+                  <span class="font-mono text-xs text-trace font-semibold">ASSISTANT</span>
+                  <h3 class="text-lg font-bold text-ink">Sales Assistant</h3>
+                </div>
+                <span class="rounded-md border border-line bg-surface-muted px-2.5 py-1 font-mono text-xs text-ink">
+                  4 tables in scope
+                </span>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  Starter Questions
+                </p>
+                <div class="grid gap-2 sm:grid-cols-2 text-xs">
+                  <div class="rounded-lg border border-line bg-surface-muted/60 px-3 py-2 font-medium text-ink">
+                    “Which region had the largest drop in net sales last month?”
+                  </div>
+                  <div class="rounded-lg border border-line bg-surface-muted/60 px-3 py-2 font-medium text-ink">
+                    “Which customers placed fewer orders compared to last month?”
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  Assistant Instructions
+                </p>
+                <div class="rounded-lg border border-line bg-canvas p-3.5 text-xs text-ink-secondary leading-relaxed">
+                  Always compare completed fiscal months unless asked for month-to-date. Apply the
+                  governed <code class="font-mono text-ink">Net Sales</code> definition in USD and
+                  surface top regional or customer concentration when explaining variance.
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                  Scoped Tables (MySQL · prod_analytics_ro)
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  {['sales.orders', 'sales.order_items', 'core.customers', 'core.regions'].map(
+                    (table) => (
+                      <code class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-xs text-emerald-900">
+                        ✓ {table}
+                      </code>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+          </ScreenshotSlot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DATA CONNECTIONS & GOVERNANCE (For IT & Data Leads) -->
+  <section id="governance" class="border-b border-line bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-10">
+      <div class="grid items-start gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand">
+            04 · For IT &amp; Data Leads
+          </p>
+          <h2 class="text-3xl font-bold text-ink">
+            Which tables can each assistant see — and who can use it?
+          </h2>
+          <p class="text-base text-ink-secondary leading-relaxed">
+            Administrators control the entire boundary: which sources connect (MySQL, SQL Server,
+            or MCP), which tables are exposed to each assistant, and which teams or users can open
+            each assistant.
+          </p>
+          <div class="pt-2">
+            <a
+              href="/connections"
+              class="inline-flex min-h-[44px] items-center rounded-lg oryn-primary px-4 py-2.5 text-sm font-semibold no-underline"
+            >
+              Read Connections &amp; Access Documentation →
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ScreenshotSlot
+            slotId="product-access-control"
+            filename="product-access-control.png"
+            title="Oryn Admin · Connections & Assistant Access Matrix"
+            aspectHint="16:10 · 1440×900"
+          >
+            <div class="p-5 space-y-4 text-xs">
+              {SAMPLE_ACCESS_MATRIX.map((row) => (
+                <div class="rounded-xl border border-line bg-canvas p-4 space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="text-sm font-bold text-ink">{row.assistant}</p>
+                      <p class="text-ink-muted">Assigned to: {row.audience}</p>
+                    </div>
+                    <span class="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-ink">
+                      {row.connection}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-semibold text-emerald-800 mr-1">Allowed:</span>
+                    {row.allowedTables.map((t) => (
+                      <code class="rounded bg-emerald-50 border border-emerald-200 px-2 py-0.5 font-mono text-[11px] text-emerald-900">
+                        {t}
+                      </code>
+                    ))}
+                  </div>
+                  <p class="text-[11px] text-ink-muted">
+                    <span class="font-semibold text-red-800">Not visible:</span>{' '}
+                    <code class="font-mono">{row.restrictedTables}</code>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </ScreenshotSlot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT & GOVERNANCE FAQ -->
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-[54rem] px-4 sm:px-8 space-y-8">
+      <div class="space-y-2 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Common Evaluation Questions
+        </p>
+        <h2 class="text-3xl font-bold text-ink">
+          Answers for business leaders and IT teams
+        </h2>
+      </div>
+
+      <FaqAccordion entries={FAQS} groupName="product-faq" />
+
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+        <a
+          href="/demo"
+          class="inline-flex min-h-[48px] items-center rounded-lg oryn-primary px-6 py-3 text-sm font-semibold no-underline"
+        >
+          Request a guided demo
+        </a>
+        <a
+          href="/#follow-up"
+          class="inline-flex min-h-[48px] items-center rounded-lg border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-ink no-underline hover:bg-surface-muted"
+        >
+          Return to sample analysis
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

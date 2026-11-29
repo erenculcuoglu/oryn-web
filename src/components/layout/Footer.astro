@@ -1,0 +1,68 @@
+---
+import { FOOTER_NAV, SITE } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="oryn-dark border-t border-line bg-canvas">
+  <div class="mx-auto max-w-[76rem] px-4 py-14 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5 space-y-4">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center"
+          aria-label={`${SITE.name} home`}
+        >
+          <img src="/oryn-logo.svg" alt="" width="127" height="40" />
+        </a>
+        <p class="max-w-sm text-sm text-ink-secondary leading-relaxed">
+          {SITE.description}
+        </p>
+        <p class="text-xs text-ink-muted">
+          Verified connections: MySQL, SQL Server, and MCP.
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-3">
+          Product
+        </h2>
+        <ul class="space-y-2.5 text-sm list-none p-0 m-0">
+          {FOOTER_NAV.product.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-ink-secondary hover:text-ink transition-colors no-underline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-3">
+          Evaluation
+        </h2>
+        <ul class="space-y-2.5 text-sm list-none p-0 m-0">
+          {FOOTER_NAV.evaluation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-ink-secondary hover:text-ink transition-colors no-underline"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+      <p>Sample metrics shown across previews are marked as representative sample data.</p>
+    </div>
+  </div>
+</footer>

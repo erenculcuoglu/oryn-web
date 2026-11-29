@@ -1,0 +1,316 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ScreenshotSlot from '@/components/ui/ScreenshotSlot.astro';
+import FaqAccordion from '@/components/ui/FaqAccordion.astro';
+import { SAMPLE_ACCESS_MATRIX, VERIFIED_CONNECTIONS } from '@/data/connections';
+import { FAQS } from '@/data/product';
+import { breadcrumbSchema, faqPageSchema } from '@/lib/seo';
+
+const itFaqs = FAQS.filter((f) => f.audience === 'it');
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Connections & Data Access', path: '/connections' },
+  ]),
+  faqPageSchema(itFaqs),
+];
+---
+
+<BaseLayout
+  title="Connections & Data Access — MySQL, SQL Server, and MCP"
+  description="Documented connection options, MCP tool integration, table-level scoping, and assistant access governance for IT and data teams evaluating Oryn."
+  schemas={schemas}
+>
+  <!-- Page Header -->
+  <section class="border-b border-line oryn-dark oryn-sky py-14 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <nav aria-label="Breadcrumb" class="mb-5 text-xs text-ink-muted">
+        <ol class="flex items-center gap-2 list-none p-0 m-0">
+          <li><a href="/" class="hover:text-ink no-underline text-ink-muted">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-semibold text-ink">Connections &amp; Access</li>
+        </ol>
+      </nav>
+      <div class="max-w-3xl space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-brand">
+          Technical Architecture · IT &amp; Data Leads
+        </p>
+        <h1 class="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+          Connect your databases and tools with explicit access boundaries
+        </h1>
+        <p class="text-base leading-relaxed text-ink-secondary sm:text-lg">
+          Oryn connects to <strong class="text-ink">MySQL</strong>,{' '}
+          <strong class="text-ink">SQL Server</strong>, and external tools via{' '}
+          <strong class="text-ink">MCP (Model Context Protocol)</strong>. Administrators decide
+          which sources are connected, which tables each assistant can read, and which users can
+          access each assistant.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported Connection Options (Strictly verified list) -->
+  <section class="border-b border-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          Available Connection Options
+        </p>
+        <h2 class="text-3xl font-bold text-ink">
+          What each connection enables your teams to ask
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        {VERIFIED_CONNECTIONS.map((source) => (
+          <article class="flex flex-col justify-between rounded-2xl border border-line-strong bg-surface p-6 shadow-xs space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-line bg-surface-muted px-2.5 py-1 font-mono text-[11px] font-semibold text-ink-secondary">
+                  {source.category}
+                </span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-600" title="Available" aria-hidden="true" />
+              </div>
+
+              <div>
+                <h3 class="text-2xl font-bold text-ink">{source.name}</h3>
+                <p class="mt-2 text-sm text-ink-secondary leading-relaxed">{source.summary}</p>
+              </div>
+
+              <div class="rounded-xl border border-line bg-canvas p-3.5 text-xs space-y-1">
+                <p class="font-semibold uppercase tracking-wider text-[10px] text-ink-muted">
+                  Question unlocked
+                </p>
+                <p class="font-medium text-ink">“{source.exampleQuestion}”</p>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">
+                  Configuration scope
+                </p>
+                <ul class="space-y-2 text-xs text-ink-secondary pl-4 m-0">
+                  {source.configurationScope.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="border-t border-line pt-4 text-xs text-ink-muted">
+              <strong class="text-ink">Governance:</strong> {source.accessModel}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep-dive on MCP -->
+  <section class="border-b border-line bg-surface py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6 space-y-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand">
+            Extending Beyond SQL Tables
+          </p>
+          <h2 class="text-3xl font-bold text-ink">
+            How MCP connects external tools to Oryn
+          </h2>
+          <p class="text-base text-ink-secondary leading-relaxed">
+            Model Context Protocol (MCP) provides a clean, standardized way to connect external
+            tools and internal services to Oryn without building one-off custom integrations for
+            every assistant.
+          </p>
+          <p class="text-sm text-ink-secondary leading-relaxed">
+            When an executive traces a sales dip in MySQL or SQL Server and needs supporting context
+            from an internal operational service, an administrator can expose an approved MCP server
+            strictly to the assistant that requires it.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <ScreenshotSlot
+            slotId="connections-source-setup"
+            filename="connections-source-setup.png"
+            title="Oryn Admin · Data Connections (MySQL, SQL Server, MCP)"
+            aspectHint="16:10 · 1440×900"
+          >
+            <div class="p-5 space-y-3 text-xs">
+              <div class="flex items-center justify-between rounded-xl border border-line bg-canvas p-4">
+                <div>
+                  <p class="font-bold text-ink text-sm">prod_analytics_ro</p>
+                  <p class="font-mono text-ink-muted mt-0.5">MySQL · Read-only role · 4 scoped tables</p>
+                </div>
+                <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-semibold text-emerald-800">
+                  Connected
+                </span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-line bg-canvas p-4">
+                <div>
+                  <p class="font-bold text-ink text-sm">erp_finance_ro</p>
+                  <p class="font-mono text-ink-muted mt-0.5">SQL Server · Curated finance views · 4 scoped tables</p>
+                </div>
+                <span class="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-semibold text-emerald-800">
+                  Connected
+                </span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-line bg-canvas p-4">
+                <div>
+                  <p class="font-bold text-ink text-sm">ops-context-mcp</p>
+                  <p class="font-mono text-ink-muted mt-0.5">MCP Server · Bound to Operations Assistant</p>
+                </div>
+                <span class="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 font-semibold text-brand">
+                  Scoped
+                </span>
+              </div>
+            </div>
+          </ScreenshotSlot>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Access Configuration Matrix -->
+  <section class="border-b border-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-8">
+      <div class="max-w-2xl space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-wider text-trace">
+          Example Access Configuration
+        </p>
+        <h2 class="text-3xl font-bold text-ink">
+          Per-assistant table scope and user assignments
+        </h2>
+        <p class="text-base text-ink-secondary">
+          Below is a representative access setup showing how each assistant sees only the tables and
+          definitions relevant to its audience.
+        </p>
+      </div>
+
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="access-matrix-caption"
+        class="table-wrapper"
+      >
+        <table
+          class="oryn-table is-stackable"
+          style="--label-2: 'Assigned Users'; --label-3: 'Connection'; --label-4: 'Allowed Tables'; --label-5: 'Restricted';"
+        >
+          <caption
+            id="access-matrix-caption"
+            class="border-b border-line bg-surface-muted/50 px-4 py-2.5 text-left text-xs font-semibold text-ink-secondary"
+          >
+            Sample Assistant Access Policy Matrix (Sample data)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Assistant</th>
+              <th scope="col">Assigned Users</th>
+              <th scope="col">Connection</th>
+              <th scope="col">Allowed Tables</th>
+              <th scope="col">Restricted</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SAMPLE_ACCESS_MATRIX.map((row) => (
+              <tr>
+                <th scope="row">{row.assistant}</th>
+                <td class="text-ink-secondary">{row.audience}</td>
+                <td class="font-mono text-xs">{row.connection}</td>
+                <td>
+                  <div class="flex flex-wrap justify-end gap-1 sm:justify-start">
+                    {row.allowedTables.map((table) => (
+                      <code class="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] text-emerald-900">
+                        {table}
+                      </code>
+                    ))}
+                  </div>
+                </td>
+                <td class="font-mono text-xs text-red-800">{row.restrictedTables}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <ScreenshotSlot
+        slotId="connections-assistant-permissions"
+        filename="connections-assistant-permissions.png"
+        title="Oryn Admin · Sales Assistant Table Scope & User Permissions"
+        aspectHint="16:9 · 1600×900"
+      >
+        <div class="grid gap-6 p-6 md:grid-cols-2 text-xs">
+          <div class="space-y-3">
+            <p class="font-semibold uppercase tracking-wider text-ink-muted">
+              Table Allowlist · MySQL (prod_analytics_ro)
+            </p>
+            <ul class="space-y-2 list-none p-0 m-0">
+              <li class="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 font-mono text-emerald-950">
+                <span>sales.orders</span>
+                <span class="font-sans font-semibold text-emerald-800">Allowed</span>
+              </li>
+              <li class="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 font-mono text-emerald-950">
+                <span>sales.order_items</span>
+                <span class="font-sans font-semibold text-emerald-800">Allowed</span>
+              </li>
+              <li class="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 font-mono text-emerald-950">
+                <span>core.customers</span>
+                <span class="font-sans font-semibold text-emerald-800">Allowed</span>
+              </li>
+              <li class="flex items-center justify-between rounded-lg border border-line bg-surface-muted px-3 py-2 font-mono text-ink-muted">
+                <span>finance.ar_ledger</span>
+                <span class="font-sans font-semibold text-ink-muted">Hidden</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-semibold uppercase tracking-wider text-ink-muted">
+              Permitted User Groups
+            </p>
+            <ul class="space-y-2 list-none p-0 m-0">
+              <li class="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+                <span class="font-semibold text-ink">Sales Leadership</span>
+                <span class="text-ink-muted">Can query &amp; inspect definitions</span>
+              </li>
+              <li class="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+                <span class="font-semibold text-ink">Regional Account Directors</span>
+                <span class="text-ink-muted">Can query</span>
+              </li>
+              <li class="flex items-center justify-between rounded-lg border border-line bg-canvas px-3 py-2">
+                <span class="font-semibold text-ink">Data Governance Admins</span>
+                <span class="text-brand font-semibold">Manage tables &amp; glossary</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </ScreenshotSlot>
+    </div>
+  </section>
+
+  <!-- Technical FAQ -->
+  <section class="py-16 sm:py-20 bg-surface">
+    <div class="mx-auto max-w-[54rem] px-4 sm:px-8 space-y-8">
+      <div class="space-y-2 text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+          IT &amp; Data FAQ
+        </p>
+        <h2 class="text-3xl font-bold text-ink">
+          Security, scoping, and connection questions
+        </h2>
+      </div>
+
+      <FaqAccordion entries={itFaqs} groupName="connections-faq" />
+
+      <div class="text-center pt-4">
+        <a
+          href="/demo"
+          class="inline-flex min-h-[48px] items-center rounded-lg oryn-primary px-6 py-3 text-sm font-semibold no-underline"
+        >
+          Schedule a technical walkthrough
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

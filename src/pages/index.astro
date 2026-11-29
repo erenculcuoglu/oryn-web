@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import HeroPreview from '@/components/ui/HeroPreview.astro';
+import FollowUpTrace from '@/components/interactive/FollowUpTrace';
+import UseCaseExplorer from '@/components/ui/UseCaseExplorer.astro';
+import { softwareApplicationSchema } from '@/lib/seo';
+---
+
+<BaseLayout
+  title="Oryn — AI analytics for your business"
+  description={SITE.description}
+  schemas={[softwareApplicationSchema()]}
+>
+  <!-- 1. WHAT ORYN DOES: Single-sentence promise + immediate Question -> Answer card -->
+  <section class="oryn-dark oryn-sky overflow-hidden border-b border-line">
+    <div class="mx-auto max-w-[76rem] px-4 py-14 sm:px-8 lg:py-20">
+      <div class="grid items-center gap-9 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-6 space-y-5">
+          <h1 class="text-4xl leading-[1.08] font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.75rem]">
+            Ask once.{' '}
+            <span class="block text-trace">Keep track of what matters.</span>
+          </h1>
+
+          <p class="max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+            Ask Oryn a question about your business. Pin the answer to a dashboard, get a fresh report by email, or hear from Oryn when a number needs your attention.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#follow-up"
+              class="oryn-primary inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold no-underline"
+            >
+              Explore the sales example
+            </a>
+            <a
+              href="/demo"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-line-strong bg-surface px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-surface-muted"
+            >
+              Request a demo
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <HeroPreview />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ASK ONE MORE QUESTION: Picks up directly from the West Region drop -->
+  <section id="follow-up" class="border-b border-line py-16 sm:py-24">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <div class="max-w-2xl space-y-2 mb-8">
+        <h2 class="text-3xl font-bold text-ink sm:text-4xl">
+          Which customers drove the change?
+        </h2>
+      </div>
+
+      <FollowUpTrace client:visible />
+    </div>
+  </section>
+
+  <!-- 3. WHAT COULD MY TEAM ASK?: Sales, Finance, Operations -->
+  <section class="border-b border-line bg-surface py-16 sm:py-24">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-3xl font-bold text-ink sm:text-4xl">
+            What could your team ask?
+          </h2>
+        </div>
+        <a
+          href="/use-cases"
+          class="text-sm font-semibold text-brand hover:underline no-underline"
+        >
+          Explore all use cases →
+        </a>
+      </div>
+
+      <UseCaseExplorer />
+    </div>
+  </section>
+
+  <!-- 4. BRING YOUR OWN QUESTION: Single calm demo call -->
+  <section class="oryn-dark oryn-sky py-16 sm:py-24">
+    <div class="mx-auto max-w-[54rem] px-4 sm:px-8">
+      <div class="rounded-3xl border border-line-strong bg-surface p-7 shadow-sm sm:p-12 text-center space-y-6">
+        <div class="space-y-3">
+          <h2 id="bring-question-heading" class="text-3xl font-bold text-ink sm:text-4xl">
+            What would you ask about your business?
+          </h2>
+          <p class="mx-auto max-w-xl text-base text-ink-secondary">
+            Bring one question from your next weekly review. We’ll walk through how Oryn answers it
+            using your company’s own definitions.
+          </p>
+        </div>
+
+        <form
+          action="/demo"
+          method="GET"
+          aria-labelledby="bring-question-heading"
+          class="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row"
+        >
+          <label for="home-question" class="visually-hidden">
+            What would you ask about your business?
+          </label>
+          <input
+            id="home-question"
+            name="question"
+            type="text"
+            maxlength="400"
+            enterkeyhint="go"
+            placeholder="Example: Which customers drove last month’s dip?"
+            class="oryn-input flex-1"
+          />
+          <button
+            type="submit"
+            class="oryn-primary inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-lg px-6 py-3 text-sm font-semibold cursor-pointer"
+          >
+            Request a demo
+          </button>
+        </form>
+
+        <p class="pt-2 text-xs text-ink-muted">
+          Evaluating for IT or Data?{' '}
+          <a href="/product#governance" class="font-semibold text-ink hover:text-brand underline">
+            See metric definitions &amp; permissions
+          </a>{' '}
+          or{' '}
+          <a href="/connections" class="font-semibold text-ink hover:text-brand underline">
+            review database connections
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
