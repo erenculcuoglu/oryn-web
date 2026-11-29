@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
 import { withBase } from '@/lib/url';
 ---
 
@@ -8,26 +9,28 @@ import { withBase } from '@/lib/url';
   description="The page you requested could not be found on Oryn."
   noindex={true}
 >
-  <section class="py-24 oryn-dark oryn-sky">
+  <section class="py-24 wb-dark wb-sky">
     <div class="mx-auto max-w-xl px-4 text-center sm:px-8 space-y-5">
-      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-trace">404</p>
-      <h1 class="text-4xl font-extrabold text-ink">Page not found</h1>
-      <p class="text-base text-ink-secondary">
-        The link you followed doesn’t match an existing Oryn page. Start from the sample analysis
-        on our home page or inspect the product overview.
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-accent">404</p>
+      <h1 class="text-4xl font-extrabold text-wb-ink">Page not found</h1>
+      <p class="text-base text-wb-ink-2">
+        The link you followed doesn’t match an existing Oryn page. Return home or launch Oryn
+        directly to try it on sample data.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a
           href={withBase('/')}
-          class="inline-flex min-h-[48px] items-center rounded-lg oryn-primary px-5 py-3 text-sm font-semibold no-underline"
+          class="wb-btn-primary inline-flex min-h-[48px] items-center rounded-lg px-5 py-3 text-sm font-semibold no-underline"
         >
           Back to Home
         </a>
         <a
-          href={withBase('/product')}
-          class="inline-flex min-h-[48px] items-center rounded-lg border border-line-strong bg-surface px-5 py-3 text-sm font-semibold text-ink no-underline hover:bg-surface-muted"
+          href={SITE.appUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wb-btn-secondary inline-flex min-h-[48px] items-center rounded-lg px-5 py-3 text-sm font-semibold no-underline"
         >
-          Explore Product
+          Start free trial →
         </a>
       </div>
     </div>

@@ -10,7 +10,6 @@ export interface UseCaseOutputRow {
 export interface UseCaseItem {
   id: 'sales' | 'finance' | 'operations';
   team: string;
-  /** Short, direct question shown on the Home page */
   homeQuestion: string;
   question: string;
   shortBenefit: string;
@@ -32,13 +31,13 @@ export interface UseCaseItem {
 export const USE_CASES: readonly UseCaseItem[] = [
   {
     id: 'sales',
-    team: 'Sales',
-    homeQuestion: 'Which customers placed fewer orders?',
-    question: 'Which customers placed fewer orders?',
+    team: 'Sales & Store Revenue',
+    homeQuestion: 'Which accounts placed fewer orders in November?',
+    question: 'Which accounts placed fewer orders in November?',
     shortBenefit:
-      'Spot contracting accounts before renewal or quarterly review, then drill straight into order frequency and product mix.',
+      'Spot slowing buyers before revenue dips compound, then drill straight into order frequency and product mix — whether you run an online store or a B2B sales desk.',
     assistantName: 'Sales Assistant',
-    traceHex: '#2451BA',
+    traceHex: '#254FC5',
     traceSoftHex: '#EAF0FF',
     dataNeeded: ['sales.orders', 'sales.order_items', 'core.customers', 'core.regions'],
     governedDefinitions: ['Net Sales', 'Active Customer', 'Repeat Order Cadence'],
@@ -48,8 +47,8 @@ export const USE_CASES: readonly UseCaseItem[] = [
     screenshotFilename: 'use-case-sales.png',
     isSampleData: true,
     samplePeriod: 'Oct 2025 vs. Nov 2025 · USD',
-    outputHeadline: 'All three customers ordered less often in November',
-    outputColumns: ['Customer', 'Oct Orders', 'Nov Orders', 'Net Sales Diff'],
+    outputHeadline: 'Three West accounts drove the sharpest drop in November order frequency',
+    outputColumns: ['Account', 'Oct Orders', 'Nov Orders', 'Net Sales Diff'],
     outputRows: [
       {
         label: 'Northstar Supply Co.',
@@ -79,14 +78,14 @@ export const USE_CASES: readonly UseCaseItem[] = [
   },
   {
     id: 'finance',
-    team: 'Finance',
-    homeQuestion: 'Which invoices need attention this week?',
-    question: 'Which customers are driving overdue receivables?',
+    team: 'Cash Flow & Receivables',
+    homeQuestion: 'Which accounts hold the largest overdue receivables?',
+    question: 'Which accounts hold the largest overdue receivables?',
     shortBenefit:
-      'Separate routine timing delays from real collection risk using the exact aging buckets and net sales definitions finance owns.',
+      'Separate routine payment timing from real collection risk using the exact aging buckets and net sales rules you define once.',
     assistantName: 'Finance Assistant',
-    traceHex: '#484FA4',
-    traceSoftHex: '#EEEFFF',
+    traceHex: '#2451BA',
+    traceSoftHex: '#EAF0FF',
     dataNeeded: ['finance.invoices', 'finance.ar_ledger', 'finance.credit_memos', 'core.customers'],
     governedDefinitions: ['Overdue Receivables (30+ Days)', 'Net Sales', 'Credit Exposure'],
     followUpQuestion:
@@ -95,8 +94,8 @@ export const USE_CASES: readonly UseCaseItem[] = [
     screenshotFilename: 'use-case-finance.png',
     isSampleData: true,
     samplePeriod: 'As of Nov 30, 2025 · USD',
-    outputHeadline: 'Three accounts hold $277K in 60+ day overdue receivables ($413K total overdue)',
-    outputColumns: ['Customer', '31–60 Days', '60+ Days', 'Total Overdue'],
+    outputHeadline: 'Three accounts hold $277K past 60 days ($413K total overdue)',
+    outputColumns: ['Account', '31–60 Days', '60+ Days', 'Total Overdue'],
     outputRows: [
       {
         label: 'Beacon Industrial Ltd.',
@@ -126,14 +125,14 @@ export const USE_CASES: readonly UseCaseItem[] = [
   },
   {
     id: 'operations',
-    team: 'Operations',
-    homeQuestion: 'Which products are piling up in stock?',
-    question: 'Which products are building inventory while sales slow down?',
+    team: 'Inventory & Operations',
+    homeQuestion: 'Which products are building stock while sales slow down?',
+    question: 'Which products are building stock while sales slow down?',
     shortBenefit:
-      'Flag slow-moving SKUs tying up warehouse space and working capital before overstock turns into markdowns.',
+      'Flag slow-moving SKUs tying up cash and shelf space before overstock turns into markdowns — and set alerts for stockouts right from chat.',
     assistantName: 'Operations Assistant',
-    traceHex: '#0F766E',
-    traceSoftHex: '#F0FDFA',
+    traceHex: '#047857',
+    traceSoftHex: '#ECFDF5',
     dataNeeded: [
       'ops.inventory_snapshots',
       'ops.warehouse_stock',
@@ -147,7 +146,7 @@ export const USE_CASES: readonly UseCaseItem[] = [
     screenshotFilename: 'use-case-operations.png',
     isSampleData: true,
     samplePeriod: 'Oct 2025 vs. Nov 2025 · Units & USD',
-    outputHeadline: 'Three core SKUs grew on-hand stock over 20% while monthly unit sales fell',
+    outputHeadline: 'Three core SKUs grew on-hand inventory over 20% as monthly unit sales fell',
     outputColumns: ['Product SKU', 'Stock Change', 'Unit Sales', 'Days on Hand'],
     outputRows: [
       {

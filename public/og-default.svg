@@ -30,8 +30,8 @@
     </g>
   </g>
   <g font-family="system-ui, sans-serif">
-    <text x="84" y="286" fill="#F0F5FF" font-size="74" font-weight="750">Ask once.</text>
-    <text x="84" y="374" fill="#A9C7FF" font-size="64" font-weight="750">Keep track of what matters.</text>
-    <text x="86" y="472" fill="#BECCE5" font-size="27">AI analytics for your business</text>
+    <text x="84" y="286" fill="#F0F5FF" font-size="68" font-weight="750">Ask your data once.</text>
+    <text x="84" y="374" fill="#A9C7FF" font-size="60" font-weight="750">Keep track of what matters.</text>
+    <text x="86" y="472" fill="#BECCE5" font-size="27">Governed analytics for MySQL, SQL Server &amp; MCP</text>
   </g>
 </svg>

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '@/data/site';
-import { NET_SALES_DEFINITION, REGION_ANALYSES, SAMPLE_ANALYSIS_META } from '@/data/analysis';
+import { V2_ANALYSIS_META, V2_NET_SALES_DEF, V2_REGIONS } from '@/data/v2';
 import { SAMPLE_ACCESS_MATRIX, VERIFIED_CONNECTIONS } from '@/data/connections';
 import { FAQS, PRODUCT_CAPABILITIES } from '@/data/product';
 import { USE_CASES } from '@/data/use-cases';
@@ -12,6 +12,7 @@ export const GET: APIRoute = () => {
     `# ${SITE.name} — Complete Product & Architecture Reference`,
     '',
     `Website: ${SITE.url}`,
+    `App (Start Free Trial): ${SITE.appUrl}`,
     `Summary: ${SITE.description}`,
     '',
     '## Product Capabilities',
@@ -21,32 +22,32 @@ export const GET: APIRoute = () => {
       ...cap.points.map((p) => `- ${p}`),
       '',
     ]),
-    '## Sample 3-Step Investigation (Representative Sample Data)',
-    `- Period: ${SAMPLE_ANALYSIS_META.comparisonPeriod} (${SAMPLE_ANALYSIS_META.periodNote})`,
-    `- Currency: ${SAMPLE_ANALYSIS_META.currency}`,
-    `- Primary Question: "${SAMPLE_ANALYSIS_META.primaryQuestion}"`,
-    `- Regional Comparison:`,
-    ...REGION_ANALYSES.map(
+    '## Sample Follow-Up Investigation (Representative Sample Data)',
+    `- Period: ${V2_ANALYSIS_META.period} (Rolling preset: ${V2_ANALYSIS_META.rollingPreset})`,
+    `- Currency: ${V2_ANALYSIS_META.currency}`,
+    `- Primary Question: "${V2_ANALYSIS_META.primaryQuestion}"`,
+    '- Regional Comparison:',
+    ...V2_REGIONS.map(
       (r) =>
-        `  - ${r.name}: Oct $${r.octSalesM.toFixed(2)}M, Nov $${r.novSalesM.toFixed(2)}M, Diff ${r.diffK >= 0 ? `+$${r.diffK}K` : `-$${Math.abs(r.diffK)}K`} (${r.pctChange.toFixed(1)}%)`
+        `  - ${r.label}: Oct $${r.octSalesM.toFixed(2)}M, Nov $${r.novSalesM.toFixed(2)}M, Diff ${r.diffK >= 0 ? `+$${r.diffK}K` : `-$${Math.abs(r.diffK)}K`} (${r.pctChange.toFixed(1)}%)`
     ),
-    `- Governed Metric Definition (${NET_SALES_DEFINITION.name}, Owner: ${NET_SALES_DEFINITION.owner}):`,
-    `  - Formula: \`${NET_SALES_DEFINITION.formula}\``,
-    `  - Used by: ${NET_SALES_DEFINITION.usedBy.join(', ')}`,
-    `  - Source tables: ${NET_SALES_DEFINITION.sourceTables.join(', ')}`,
+    `- Metric Definition (${V2_NET_SALES_DEF.name}, Owner: ${V2_NET_SALES_DEF.owner}):`,
+    `  - Formula: \`${V2_NET_SALES_DEF.formula}\``,
+    `  - Reused by: ${V2_NET_SALES_DEF.sharedBy.join(', ')}`,
+    `  - Source tables: ${V2_NET_SALES_DEF.tables.join(', ')}`,
     '',
-    '## Team Use Cases',
+    '## Workflows',
     ...USE_CASES.flatMap((u) => [
       `### ${u.team} — "${u.question}"`,
       `- Assistant: ${u.assistantName}`,
       `- Benefit: ${u.shortBenefit}`,
       `- Tables in scope: ${u.dataNeeded.join(', ')}`,
-      `- Governed definitions: ${u.governedDefinitions.join(', ')}`,
+      `- Definitions applied: ${u.governedDefinitions.join(', ')}`,
       `- Natural follow-up: "${u.followUpQuestion}"`,
       '',
     ]),
     '## Verified Connections & Data Access',
-    'Note: Only the connections listed below are documented as currently supported.',
+    'Note: Only the connections listed below are currently active.',
     ...VERIFIED_CONNECTIONS.flatMap((c) => [
       `### ${c.name} (${c.category})`,
       c.summary,

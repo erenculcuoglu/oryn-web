@@ -2,117 +2,121 @@ export interface ProductCapability {
   id: string;
   title: string;
   summary: string;
-  forAudience: 'Business leaders' | 'Business & Data teams' | 'IT & Data leads';
-  evidenceLabel: string;
-  screenshotSlotId: string;
-  screenshotFilename: string;
+  forAudience: 'Everyone' | 'Operators & Data teams' | 'IT & Security';
   points: readonly string[];
 }
 
 export interface FaqEntry {
   id: string;
-  audience: 'executive' | 'it';
+  audience: 'general' | 'it';
   question: string;
   answer: string;
 }
 
 export const PRODUCT_CAPABILITIES: readonly ProductCapability[] = [
   {
-    id: 'natural-language-investigation',
-    title: 'Natural-language investigation',
+    id: 'ask-and-verify',
+    title: 'Ask in plain English & verify every step',
     summary:
-      'Start with a plain business question. Review the numeric summary, comparison table, or chart, then ask the next question to trace where a shift came from.',
-    forAudience: 'Business leaders',
-    evidenceLabel: 'Question, investigation step, and follow-up in one thread',
-    screenshotSlotId: 'product-investigation-flow',
-    screenshotFilename: 'product-investigation-flow.png',
+      'Start with a plain question against live databases. Inspect the numbers, trace drivers with context-preserving follow-ups, and check the exact SQL query steps and metric definitions.',
+    forAudience: 'Everyone',
     points: [
       'No need to memorize database schemas, table joins, or SQL syntax.',
-      'Every answer shows the time range, currency, and metric used.',
+      'Every answer shows the time range, currency, tables queried, and metric rule applied.',
       'Follow-up questions preserve the exact period and metric context.',
     ],
   },
   {
-    id: 'business-definitions',
-    title: 'Company-specific business definitions',
+    id: 'live-dashboards',
+    title: 'Live dashboards (Tiles & Data)',
     summary:
-      'Define terms like Net Sales or Active Customer once. Oryn grounds every calculation in your company’s definition so sales and finance speak the same language.',
-    forAudience: 'Business & Data teams',
-    evidenceLabel: 'Metric definition screen paired with the question using it',
-    screenshotSlotId: 'product-metric-definition',
-    screenshotFilename: 'product-metric-definition.png',
+      'Pin any chat answer straight to a refreshable dashboard along with its re-runnable Query on a source → Query on the results → Python steps.',
+    forAudience: 'Everyone',
     points: [
-      'Central glossary for metrics, business terms, and table relationships.',
-      'Transparent formula inspection right from any answer (“How was Net Sales calculated?”).',
-      'Eliminates conflicting spreadsheet definitions during weekly leadership meetings.',
+      '15 built-in view types: Table, Pivot, Single value, plus 12 chart types.',
+      '17 rolling {start}/{end} period presets that refresh cleanly without re-calling an AI model.',
+      'Dashboard exports to landscape PDF and multi-sheet Excel; per-tile exports to Excel chart, CSV, and PNG.',
     ],
   },
   {
-    id: 'role-specific-assistants',
-    title: 'Role-specific assistants',
+    id: 'schedules-and-alerts',
+    title: 'Scheduled e-mails & conditional alerts',
     summary:
-      'Give sales, finance, and operations teams a focused starting workspace tailored to their recurring questions, business rules, and approved tables.',
-    forAudience: 'Business & Data teams',
-    evidenceLabel: 'Assistant starter questions, instructions, and scoped tables',
-    screenshotSlotId: 'product-assistant-config',
-    screenshotFilename: 'product-assistant-config.png',
+      'Deliver refreshed dashboard PDFs on a daily, weekly, or monthly schedule, or create threshold alerts straight from chat so Oryn notifies you only when a condition triggers.',
+    forAudience: 'Everyone',
     points: [
-      'Pre-configured starter questions aligned with each team’s weekly agenda.',
-      'Custom domain instructions for fiscal calendars, currencies, and reporting rules.',
-      'Clear table boundaries so each assistant stays focused and predictable.',
+      'Scheduled e-mails refresh live data right before sending and attach a clean landscape PDF.',
+      'Failure-safe delivery: if a refresh fails, no broken report is sent — the owner is notified.',
+      'Conditional alerts stay quiet while metrics are healthy and alert only when thresholds break.',
     ],
   },
   {
-    id: 'connections-and-access',
-    title: 'Data connections and governed access',
+    id: 'definitions-and-assistants',
+    title: 'Reusable definitions & scoped assistants',
     summary:
-      'Administrators choose which data sources connect to Oryn, which tables each assistant can read, and which users are permitted to work with each assistant.',
-    forAudience: 'IT & Data leads',
-    evidenceLabel: 'Connection setup and assistant permission controls',
-    screenshotSlotId: 'product-access-control',
-    screenshotFilename: 'product-access-control.png',
+      'Define Metrics, Glossary, Relations, Lists, and Notes once so every question calculates figures consistently, paired with focused assistants scoped to approved tables.',
+    forAudience: 'Operators & Data teams',
     points: [
-      'Connect MySQL, SQL Server, and MCP tool servers from workspace administration.',
-      'Table-level allowlisting ensures sensitive schemas stay outside an assistant’s scope.',
-      'Assign assistants by team or user group for clear accountability.',
+      'Define exclusions like canceled orders, test accounts, and tax once instead of repeating them in prompts.',
+      'Configure focused assistants for sales, finance, inventory, or store operations with starter questions and instructions.',
+      'Explicit per-assistant table allowlists keep sensitive schemas invisible.',
+    ],
+  },
+  {
+    id: 'privacy-byok-control',
+    title: 'Per-assistant Never privacy, BYOK & budgets',
+    summary:
+      'Control exactly what an AI model can see per assistant, bring your own OpenRouter, Anthropic, or OpenAI key, and cap token spend with full Usage logs.',
+    forAudience: 'IT & Security',
+    points: [
+      'Never privacy mode: only schema and row counts are sent; tables and charts are produced without sending row values.',
+      'Read-only SQL guardrails with explicit table allowlists and SELECT * blocked.',
+      'BYOK keys tested before saving, cache-excluded token budgets with 80% warnings, and Usage logs.',
     ],
   },
 ] as const;
 
 export const FAQS: readonly FaqEntry[] = [
   {
-    id: 'which-tables-can-sales-assistant-see',
+    id: 'never-privacy-mode',
     audience: 'it',
-    question: 'Which tables can the Sales Assistant see?',
+    question: 'Does the AI model have to see my database rows?',
     answer:
-      'Only the exact tables an administrator explicitly assigns to that assistant. For example, the Sales Assistant can be scoped to sales.orders, sales.order_items, core.customers, and core.regions while finance ledgers and HR tables remain completely inaccessible.',
+      'No. Under Assistants → Model → The model reads the data, you can set any assistant to Never ("Only the schema and the row counts. Tables and charts are produced; no commentary is written. Most closed."). In that mode, zero customer, invoice, or revenue rows are sent to the model.',
   },
   {
-    id: 'who-defines-net-sales',
+    id: 'which-tables-can-assistant-see',
     audience: 'it',
-    question: 'Who defines metrics like Net Sales, and where are they managed?',
+    question: 'Which tables can an assistant see?',
     answer:
-      'Data and finance owners manage shared metric definitions and glossary terms inside Oryn’s business definitions workspace. Once published, every assistant that references Net Sales applies that same rule, and users can inspect the definition directly from an answer.',
+      'Only the exact tables you explicitly allowlist for that assistant. For example, a Sales Assistant can be scoped to sales.orders, sales.order_items, core.customers, and core.regions while finance ledgers and HR tables remain completely inaccessible.',
+  },
+  {
+    id: 'byok-and-token-budgets',
+    audience: 'it',
+    question: 'Which AI models are supported and how do I control token costs?',
+    answer:
+      'Oryn supports Bring Your Own Key (BYOK) for OpenRouter, Anthropic, and OpenAI (each key is tested before saving). You can set daily, weekly, or monthly token caps at the organization and assistant levels (cached reads excluded, 80% warning) and inspect Questions, Tokens, and People who asked in Usage.',
   },
   {
     id: 'what-data-sources-are-supported',
     audience: 'it',
     question: 'Which data connections does Oryn support today?',
     answer:
-      'Oryn connects to MySQL and SQL Server databases, and supports MCP (Model Context Protocol) to connect external tools and internal services into assistant workflows.',
+      'Oryn actively connects to MySQL and SQL Server databases (including ERP databases) and external tools via MCP (Model Context Protocol). No data migration or ETL copy is required.',
   },
   {
-    id: 'do-users-need-sql-or-table-names',
-    audience: 'executive',
-    question: 'Do managers need to know table names or SQL to use Oryn?',
+    id: 'do-users-need-sql-or-demo-call',
+    audience: 'general',
+    question: 'Do I need to know SQL or book a sales call to try Oryn?',
     answer:
-      'No. A manager starts with the same question they would ask in a weekly review—such as where net sales dropped or which customers slowed orders—and Oryn maps that question to your governed tables and metric definitions.',
+      'No. You can start a free trial directly at app.orynbi.com with built-in sample data or connect your own read-only database in minutes. Ask questions in plain English, pin answers to dashboards, and inspect the underlying SQL whenever you want.',
   },
   {
-    id: 'how-do-sales-and-finance-stay-aligned',
-    audience: 'executive',
-    question: 'How does Oryn keep Sales and Finance aligned on the same numbers?',
+    id: 'solo-vs-team',
+    audience: 'general',
+    question: 'Is Oryn only for large companies, or can a solo operator use it?',
     answer:
-      'Both teams work against the same company-level metric definitions. When Sales asks about a regional revenue drop and Finance reviews monthly performance, both assistants calculate Net Sales using the exact same inclusions and exclusions.',
+      'Both. A solo e-commerce founder can connect a live MySQL store database to track weekly orders, repeat buyers, and stock levels, while larger teams can share dashboards internally, separate assistants by department, and enforce strict metric definitions and access scopes.',
   },
 ] as const;

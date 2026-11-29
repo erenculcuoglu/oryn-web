@@ -18,7 +18,7 @@ export function organizationSchema(): JsonLdNode {
     description: SITE.description,
     contactPoint: {
       '@type': 'ContactPoint',
-      contactType: 'sales',
+      contactType: 'customer support',
       email: SITE.contactEmail,
       availableLanguage: ['English'],
     },
@@ -42,21 +42,23 @@ export function softwareApplicationSchema(): JsonLdNode {
     '@type': 'SoftwareApplication',
     name: SITE.name,
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory: 'AI Business Analytics',
+    applicationSubCategory: 'AI Business Analytics Workbench',
     operatingSystem: 'Web',
-    url: SITE.url,
+    url: SITE.appUrl,
     description:
-      'AI analytics software that lets business teams question MySQL, SQL Server, and MCP-connected company data in natural language using governed company metric definitions and role-specific assistants.',
+      'Governed analytics workbench for MySQL, SQL Server, and MCP. Ask live databases in plain English using your own metric definitions, pin answers to refreshable dashboards, schedule PDF email reports, set conditional alerts, and protect row data with Never privacy mode and BYOK.',
     featureList: [
-      'Natural-language investigation with follow-up drilldowns',
-      'Company-specific business glossary and metric definitions',
-      'Dashboards, scheduled email reports, and conditional alerts',
-      'Role-specific assistants for Sales, Finance, and Operations',
-      'Governed data connections for MySQL, SQL Server, and MCP with per-assistant table scoping',
+      'Plain-English querying with follow-up trace and inspectable SQL steps',
+      'Live dashboards with Tiles & Data tabs, 15 visualization views, and PDF/Excel exports',
+      'Re-runnable Query on a source -> Query on the results -> Python steps with 17 rolling period presets',
+      'Scheduled dashboard email reports and chat-created conditional alerts',
+      'Reusable Metrics, Glossary, Relations, Lists, and Notes across scoped assistants',
+      'Per-assistant Never privacy mode (schema and row counts only), BYOK (OpenRouter, Anthropic, OpenAI), and token budgets',
+      'Read-only database connections for MySQL, SQL Server, and MCP with explicit table allowlists',
     ],
     audience: {
       '@type': 'BusinessAudience',
-      audienceType: 'Sales, Finance, Operations, IT, and Data Leaders',
+      audienceType: 'Solo Operators, E-commerce Founders, Sales, Finance, Operations, and Data Leads',
     },
   };
 }

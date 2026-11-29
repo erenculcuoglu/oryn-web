@@ -5,10 +5,11 @@ export interface NavItem {
 
 export const SITE = {
   name: 'Oryn',
-  tagline: 'Ask your company data in plain business language.',
+  tagline: 'Ask your data once. Keep track of what matters.',
   description:
-    'Explore sales, cash flow, and inventory using your company’s definitions. Keep the answers on a dashboard, schedule reports, and get alerts when conditions change.',
+    'Ask your live databases using your own metric definitions. Pin any answer to a refreshable dashboard, schedule weekly emails, or get alerted when a threshold breaks.',
   url: 'https://oryn.ai',
+  appUrl: 'https://app.orynbi.com',
   contactEmail: 'hello@oryn.ai',
   ogImage: '/og-default.svg',
 } as const;
@@ -21,16 +22,16 @@ export const PRIMARY_NAV: readonly NavItem[] = [
 ] as const;
 
 export const FOOTER_NAV = {
-  product: [
-    { label: 'Overview', href: '/' },
-    { label: 'How Oryn Works', href: '/product' },
+  workflow: [
+    { label: 'Ask & Verify', href: '/#ask' },
+    { label: 'Live Dashboards', href: '/#dashboard' },
+    { label: 'Schedules & Alerts', href: '/#track' },
+    { label: 'Privacy & Control', href: '/#governance' },
+  ],
+  explore: [
+    { label: 'Product Overview', href: '/product' },
     { label: 'Use Cases', href: '/use-cases' },
     { label: 'Connections & Access', href: '/connections' },
-  ],
-  evaluation: [
-    { label: 'Try Follow-Up Analysis', href: '/#follow-up' },
-    { label: 'Request a Demo', href: '/demo' },
-    { label: 'For IT & Data Leads', href: '/product#governance' },
     { label: 'LLM Summary (llms.txt)', href: '/llms.txt' },
   ],
 } as const;

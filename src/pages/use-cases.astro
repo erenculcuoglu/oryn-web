@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ScreenshotSlot from '@/components/ui/ScreenshotSlot.astro';
+import { SITE } from '@/data/site';
 import { USE_CASES } from '@/data/use-cases';
 import { breadcrumbSchema } from '@/lib/seo';
 import { withBase } from '@/lib/url';
@@ -14,39 +15,40 @@ const schemas = [
 ---
 
 <BaseLayout
-  title="Use Cases — Sales, Finance, and Operations Questions"
-  description="See how Sales, Finance, and Operations leaders use Oryn to answer real weekly questions using governed company definitions and scoped database tables."
+  title="Use Cases — Sales, Cash Flow & Inventory Workflows"
+  description="See how solo store owners and teams use Oryn to answer real weekly questions across sales, overdue receivables, and inventory using reusable definitions and read-only tables."
   schemas={schemas}
 >
   <!-- Header -->
-  <section class="border-b border-line oryn-dark oryn-sky py-14 sm:py-20">
+  <section class="border-b border-wb-line wb-dark wb-sky py-14 sm:py-20">
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
-      <nav aria-label="Breadcrumb" class="mb-5 text-xs text-ink-muted">
+      <nav aria-label="Breadcrumb" class="mb-5 text-xs text-wb-ink-3">
         <ol class="flex items-center gap-2 list-none p-0 m-0">
-          <li><a href={withBase('/')} class="hover:text-ink no-underline text-ink-muted">Home</a></li>
+          <li><a href={withBase('/')} class="hover:text-wb-ink no-underline text-wb-ink-3">Home</a></li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" class="font-semibold text-ink">Use Cases</li>
+          <li aria-current="page" class="font-semibold text-wb-ink">Use Cases</li>
         </ol>
       </nav>
 
       <div class="max-w-3xl space-y-4">
-        <p class="text-xs font-semibold uppercase tracking-wider text-trace">
-          Real Team Questions
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-accent">
+          Real Workflows
         </p>
-        <h1 class="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
-          Built around the questions teams actually bring to meetings
+        <h1 class="text-4xl font-extrabold tracking-tight text-wb-ink sm:text-5xl">
+          Built around the questions you check every week
         </h1>
-        <p class="text-base leading-relaxed text-ink-secondary sm:text-lg">
-          Each team works inside its own role-specific assistant — backed by shared company
-          definitions so Sales, Finance, and Operations never argue over competing formulas.
+        <p class="text-base leading-relaxed text-wb-ink-2 sm:text-lg">
+          Whether you track store orders solo or coordinate across departments, each workflow runs
+          on your defined metrics and allowlisted tables — ready to pin to a live dashboard or
+          schedule by email.
         </p>
-        <div class="flex flex-wrap gap-3 pt-2 text-xs font-semibold">
+        <div class="flex flex-wrap gap-2.5 pt-2 text-xs font-semibold">
           {USE_CASES.map((uc) => (
             <a
               href={`#${uc.id}`}
-              class="rounded-full border border-line-strong bg-surface px-4 py-2 text-ink no-underline hover:bg-surface-muted"
+              class="rounded-full border border-wb-line-strong bg-wb-surface px-4 py-2 text-wb-ink no-underline hover:bg-wb-subtle"
             >
-              {uc.team}: “{uc.question}”
+              {uc.team}
             </a>
           ))}
         </div>
@@ -54,14 +56,14 @@ const schemas = [
     </div>
   </section>
 
-  <!-- Detailed Team Workflows -->
-  <div class="divide-y divide-line">
+  <!-- Detailed Workflows -->
+  <div class="divide-y divide-wb-line">
     {USE_CASES.map((uc, index) => (
       <section
         id={uc.id}
-        class:list={['py-16 sm:py-22', index % 2 === 1 ? 'bg-surface' : 'bg-canvas']}
+        class:list={['py-16 sm:py-22', index % 2 === 1 ? 'bg-wb-surface' : 'bg-wb-canvas']}
       >
-        <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
+        <div class="mx-auto max-w-[76rem] px-4 sm:px-8 wb-reveal" data-reveal>
           <div class="grid items-start gap-10 lg:grid-cols-12">
             <div class="lg:col-span-5 space-y-5">
               <div class="flex flex-wrap items-center gap-2">
@@ -71,25 +73,25 @@ const schemas = [
                 >
                   {uc.team}
                 </span>
-                <span class="font-mono text-xs text-ink-muted">{uc.assistantName}</span>
+                <span class="font-mono text-xs text-wb-ink-3">{uc.assistantName}</span>
               </div>
 
-              <h2 class="text-3xl font-bold text-ink leading-tight">
+              <h2 class="text-3xl font-bold text-wb-ink leading-tight">
                 “{uc.question}”
               </h2>
 
-              <p class="text-base text-ink-secondary leading-relaxed">
+              <p class="text-base text-wb-ink-2 leading-relaxed">
                 {uc.shortBenefit}
               </p>
 
               <div class="space-y-4 pt-1">
                 <div>
-                  <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-wb-ink-3 mb-2">
                     Data tables in scope
                   </h3>
                   <div class="flex flex-wrap gap-1.5">
                     {uc.dataNeeded.map((table) => (
-                      <code class="rounded-md border border-line bg-surface-muted px-2.5 py-1 font-mono text-xs text-ink">
+                      <code class="rounded-md border border-wb-line bg-wb-subtle px-2.5 py-1 font-mono text-xs text-wb-ink">
                         {table}
                       </code>
                     ))}
@@ -97,12 +99,12 @@ const schemas = [
                 </div>
 
                 <div>
-                  <h3 class="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">
-                    Company definitions applied
+                  <h3 class="text-xs font-semibold uppercase tracking-wider text-wb-ink-3 mb-2">
+                    Metric definitions applied
                   </h3>
                   <div class="flex flex-wrap gap-1.5">
                     {uc.governedDefinitions.map((def) => (
-                      <span class="rounded-md border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-ink">
+                      <span class="rounded-md border border-wb-line-strong bg-wb-surface px-2.5 py-1 text-xs font-medium text-wb-ink">
                         {def}
                       </span>
                     ))}
@@ -119,16 +121,19 @@ const schemas = [
                   >
                     Next follow-up in the same thread
                   </p>
-                  <p class="mt-1 font-semibold text-ink">“{uc.followUpQuestion}”</p>
+                  <p class="mt-1 font-semibold text-wb-ink">“{uc.followUpQuestion}”</p>
                 </div>
               </div>
 
               <div class="pt-2">
                 <a
-                  href={withBase(`/demo?question=${encodeURIComponent(uc.question)}`)}
-                  class="inline-flex min-h-[44px] items-center rounded-lg oryn-primary px-4 py-2.5 text-sm font-semibold no-underline"
+                  href={SITE.appUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="wb-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold no-underline"
                 >
-                  Walk through this {uc.team} scenario →
+                  <span>Try this in Oryn</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </div>
             </div>
@@ -141,14 +146,14 @@ const schemas = [
                 aspectHint="16:10 · 1440×900"
               >
                 <div class="p-6 space-y-5">
-                  <div class="rounded-xl border border-line bg-surface-muted/70 p-4">
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  <div class="rounded-xl border border-wb-line bg-wb-subtle/70 p-4">
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-wb-ink-3">
                       Question
                     </p>
-                    <p class="mt-1 text-sm font-semibold text-ink">“{uc.question}”</p>
+                    <p class="mt-1 text-sm font-semibold text-wb-ink">“{uc.question}”</p>
                   </div>
 
-                  <p class="text-sm font-semibold text-ink">{uc.outputHeadline}</p>
+                  <p class="text-sm font-semibold text-wb-ink">{uc.outputHeadline}</p>
 
                   <div class="table-wrapper">
                     <table class="oryn-table">
@@ -165,12 +170,12 @@ const schemas = [
                           <tr>
                             <th scope="row">
                               <div>{row.label}</div>
-                              <div class="text-[11px] font-normal text-ink-muted">{row.secondary}</div>
+                              <div class="text-[11px] font-normal text-wb-ink-3">{row.secondary}</div>
                             </th>
-                            <td class="text-right font-mono tabular-nums text-ink-secondary">
+                            <td class="text-right font-mono tabular-nums text-wb-ink-2">
                               {row.metricA}
                             </td>
-                            <td class="text-right font-mono tabular-nums text-ink">
+                            <td class="text-right font-mono tabular-nums text-wb-ink">
                               {row.metricB}
                             </td>
                             <td
@@ -193,28 +198,31 @@ const schemas = [
     ))}
   </div>
 
-  <!-- Closing CTA -->
-  <section class="border-t border-line bg-surface py-16">
+  <!-- Closing Self-Serve CTA -->
+  <section class="wb-dark wb-sky border-t border-wb-line py-16">
     <div class="mx-auto max-w-[54rem] px-4 text-center sm:px-8 space-y-5">
-      <h2 class="text-3xl font-bold text-ink">
-        Have a different question on your weekly review agenda?
+      <h2 class="text-3xl font-bold text-wb-ink">
+        Ready to ask your own live data?
       </h2>
-      <p class="text-base text-ink-secondary">
-        Share your question when requesting a demo so we can open the conversation on your team’s
-        exact workflow.
+      <p class="text-base text-wb-ink-2">
+        Start a free trial on built-in sample data or connect your read-only MySQL, SQL Server, or
+        MCP source in minutes — no sales call required.
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-1">
         <a
-          href={withBase('/demo')}
-          class="inline-flex min-h-[48px] items-center rounded-lg oryn-primary px-6 py-3 text-sm font-semibold no-underline"
+          href={SITE.appUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wb-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold no-underline"
         >
-          Request a demo
+          <span>Start free trial</span>
+          <span aria-hidden="true">→</span>
         </a>
         <a
           href={withBase('/connections')}
-          class="inline-flex min-h-[48px] items-center rounded-lg border border-line-strong bg-surface px-6 py-3 text-sm font-semibold text-ink no-underline hover:bg-surface-muted"
+          class="wb-btn-secondary inline-flex min-h-[48px] items-center rounded-lg px-6 py-3 text-sm font-semibold no-underline"
         >
-          Check data connections &amp; access
+          Check connections &amp; access
         </a>
       </div>
     </div>
