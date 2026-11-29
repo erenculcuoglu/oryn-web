@@ -15,6 +15,7 @@ import {
   V2_REGIONS,
   type V2Region,
 } from '@/data/v2';
+import { withBase } from '@/lib/url';
 
 function fmtM(val: number): string {
   return `$${val.toFixed(2)}M`;
@@ -440,7 +441,7 @@ export default function V2FollowUpTrace() {
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-wb-line bg-wb-subtle/50 px-6 py-3.5">
-          <a href="/product#definitions" className="text-xs font-semibold text-wb-accent hover:underline">
+          <a href={withBase('/product#definitions')} className="text-xs font-semibold text-wb-accent hover:underline">
             Explore business definitions →
           </a>
           <form method="dialog">

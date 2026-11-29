@@ -5,6 +5,7 @@ import FaqAccordion from '@/components/ui/FaqAccordion.astro';
 import { SAMPLE_ACCESS_MATRIX, VERIFIED_CONNECTIONS } from '@/data/connections';
 import { FAQS } from '@/data/product';
 import { breadcrumbSchema, faqPageSchema } from '@/lib/seo';
+import { withBase } from '@/lib/url';
 
 const itFaqs = FAQS.filter((f) => f.audience === 'it');
 
@@ -27,7 +28,7 @@ const schemas = [
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
       <nav aria-label="Breadcrumb" class="mb-5 text-xs text-ink-muted">
         <ol class="flex items-center gap-2 list-none p-0 m-0">
-          <li><a href="/" class="hover:text-ink no-underline text-ink-muted">Home</a></li>
+          <li><a href={withBase('/')} class="hover:text-ink no-underline text-ink-muted">Home</a></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" class="font-semibold text-ink">Connections &amp; Access</li>
         </ol>
@@ -305,7 +306,7 @@ const schemas = [
 
       <div class="text-center pt-4">
         <a
-          href="/demo"
+          href={withBase('/demo')}
           class="inline-flex min-h-[48px] items-center rounded-lg oryn-primary px-6 py-3 text-sm font-semibold no-underline"
         >
           Schedule a technical walkthrough

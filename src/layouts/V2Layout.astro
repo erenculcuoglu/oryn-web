@@ -1,6 +1,7 @@
 ---
 import '@/styles/v2.css';
 import { V2_APP_URL } from '@/data/v2';
+import { withBase } from '@/lib/url';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const year = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta name="theme-color" content="#080C17" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,11 +37,11 @@ const year = new Date().getFullYear();
       <div class="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
         <!-- V1 Oryn logo on dark navy header -->
         <a
-          href="/v2"
+          href={withBase('/v2')}
           class="inline-flex min-h-11 items-center no-underline"
           aria-label="Oryn home"
         >
-          <img src="/oryn-logo.svg" alt="" width="127" height="40" />
+          <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" />
         </a>
 
         <!-- Desktop Navigation -->
@@ -70,7 +71,7 @@ const year = new Date().getFullYear();
             Use cases
           </a>
           <a
-            href="/connections"
+            href={withBase('/connections')}
             class="rounded-lg px-3.5 py-2 text-sm font-medium text-wb-ink-2 no-underline transition-colors hover:bg-wb-subtle hover:text-wb-ink"
           >
             Connections
@@ -140,7 +141,7 @@ const year = new Date().getFullYear();
                   </a>
                 </li>
                 <li>
-                  <a href="/connections" class="block rounded-lg px-3 py-2 font-medium text-wb-ink no-underline hover:bg-wb-subtle">
+                  <a href={withBase('/connections')} class="block rounded-lg px-3 py-2 font-medium text-wb-ink no-underline hover:bg-wb-subtle">
                     Connections
                   </a>
                 </li>
@@ -169,8 +170,8 @@ const year = new Date().getFullYear();
       <div class="mx-auto max-w-[76rem] px-4 py-14 sm:px-8">
         <div class="grid gap-10 md:grid-cols-12">
           <div class="md:col-span-5 space-y-4">
-            <a href="/v2" class="inline-flex min-h-11 items-center no-underline" aria-label="Oryn home">
-              <img src="/oryn-logo.svg" alt="" width="127" height="40" />
+            <a href={withBase('/v2')} class="inline-flex min-h-11 items-center no-underline" aria-label="Oryn home">
+              <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" />
             </a>
             <p class="max-w-sm text-sm leading-relaxed text-wb-ink-2">
               A governed analytics workbench for MySQL, SQL Server, and MCP. Ask your live
@@ -199,9 +200,9 @@ const year = new Date().getFullYear();
               Explore
             </h2>
             <ul class="m-0 list-none space-y-2.5 p-0 text-sm">
-              <li><a href="/product" class="text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">Product overview</a></li>
-              <li><a href="/use-cases" class="text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">Team use cases</a></li>
-              <li><a href="/connections" class="text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">Connections &amp; Access</a></li>
+              <li><a href={withBase('/product')} class="text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">Product overview</a></li>
+              <li><a href={withBase('/use-cases')} class="text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">Team use cases</a></li>
+              <li><a href={withBase('/connections')} class="text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">Connections &amp; Access</a></li>
               <li>
                 <a
                   href={V2_APP_URL}
@@ -218,7 +219,7 @@ const year = new Date().getFullYear();
 
         <div class="mt-12 flex flex-col gap-3 border-t border-wb-line pt-6 text-xs text-wb-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} Oryn. Representative previews are clearly marked as sample data.</p>
-          <a href="/" class="font-medium text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">
+          <a href={withBase('/')} class="font-medium text-wb-ink-2 no-underline hover:text-wb-ink transition-colors">
             Compare with current landing (/) →
           </a>
         </div>

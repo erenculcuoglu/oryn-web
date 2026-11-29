@@ -5,6 +5,7 @@ import HeroPreview from '@/components/ui/HeroPreview.astro';
 import FollowUpTrace from '@/components/interactive/FollowUpTrace';
 import UseCaseExplorer from '@/components/ui/UseCaseExplorer.astro';
 import { softwareApplicationSchema } from '@/lib/seo';
+import { withBase } from '@/lib/url';
 ---
 
 <BaseLayout
@@ -34,7 +35,7 @@ import { softwareApplicationSchema } from '@/lib/seo';
               Explore the sales example
             </a>
             <a
-              href="/demo"
+              href={withBase('/demo')}
               class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-line-strong bg-surface px-5 py-3 text-sm font-semibold text-ink no-underline transition-colors hover:bg-surface-muted"
             >
               Request a demo
@@ -72,7 +73,7 @@ import { softwareApplicationSchema } from '@/lib/seo';
           </h2>
         </div>
         <a
-          href="/use-cases"
+          href={withBase('/use-cases')}
           class="text-sm font-semibold text-brand hover:underline no-underline"
         >
           Explore all use cases →
@@ -98,7 +99,7 @@ import { softwareApplicationSchema } from '@/lib/seo';
         </div>
 
         <form
-          action="/demo"
+          action={withBase('/demo')}
           method="GET"
           aria-labelledby="bring-question-heading"
           class="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row"
@@ -125,11 +126,11 @@ import { softwareApplicationSchema } from '@/lib/seo';
 
         <p class="pt-2 text-xs text-ink-muted">
           Evaluating for IT or Data?{' '}
-          <a href="/product#governance" class="font-semibold text-ink hover:text-brand underline">
+          <a href={withBase('/product#governance')} class="font-semibold text-ink hover:text-brand underline">
             See metric definitions &amp; permissions
           </a>{' '}
           or{' '}
-          <a href="/connections" class="font-semibold text-ink hover:text-brand underline">
+          <a href={withBase('/connections')} class="font-semibold text-ink hover:text-brand underline">
             review database connections
           </a>
           .

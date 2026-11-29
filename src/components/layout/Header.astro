@@ -1,5 +1,6 @@
 ---
 import { PRIMARY_NAV, SITE } from '@/data/site';
+import { withBase } from '@/lib/url';
 
 interface Props {
   currentPath: string;
@@ -17,11 +18,11 @@ function isActive(href: string, pathname: string): boolean {
 <header class="site-header oryn-dark" data-site-header>
   <div class="header-inner" data-header-inner>
     <a
-      href="/"
+      href={withBase('/')}
       class="inline-flex min-h-11 items-center"
       aria-label={`${SITE.name} home`}
     >
-      <img src="/oryn-logo.svg" alt="" width="127" height="40" />
+      <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" />
     </a>
 
     <nav class="site-nav" aria-label="Primary">
@@ -51,11 +52,12 @@ function isActive(href: string, pathname: string): boolean {
 
       <ul id="site-menu" class="site-menu" popover="auto" data-site-menu>
         {PRIMARY_NAV.map((item) => {
-          const active = isActive(item.href, currentPath);
+          const href = withBase(item.href);
+          const active = isActive(href, currentPath);
           return (
             <li>
               <a
-                href={item.href}
+                href={href}
                 class="nav-link"
                 aria-current={active ? 'page' : undefined}
               >
@@ -66,9 +68,9 @@ function isActive(href: string, pathname: string): boolean {
         })}
         <li class="nav-cta-item">
           <a
-            href="/demo"
+            href={withBase('/demo')}
             class="nav-cta oryn-primary"
-            aria-current={isActive('/demo', currentPath) ? 'page' : undefined}
+            aria-current={isActive(withBase('/demo'), currentPath) ? 'page' : undefined}
           >
             Request a demo
           </a>

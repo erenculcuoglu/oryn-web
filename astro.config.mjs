@@ -5,8 +5,11 @@ import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
 export default defineConfig({
-  site: 'https://oryn.ai',
+  site: isGitHubPages ? 'https://erenculcuoglu.github.io' : 'https://oryn.ai',
+  base: isGitHubPages ? '/oryn-web' : '/',
   output: 'static',
   session: false,
   adapter: cloudflare({

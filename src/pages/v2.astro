@@ -6,6 +6,7 @@ import V2DashboardShowcase from '@/components/v2/V2DashboardShowcase';
 import V2PrivacyFlow from '@/components/v2/V2PrivacyFlow';
 import V2UseCaseTabs from '@/components/v2/V2UseCaseTabs';
 import { V2_APP_URL, V2_LOOP_STEPS, V2_VERIFIED_CONNECTIONS } from '@/data/v2';
+import { withBase } from '@/lib/url';
 ---
 
 <V2Layout
@@ -284,7 +285,7 @@ import { V2_APP_URL, V2_LOOP_STEPS, V2_VERIFIED_CONNECTIONS } from '@/data/v2';
           </p>
         </div>
         <a
-          href="/connections"
+          href={withBase('/connections')}
           class="text-sm font-semibold text-wb-accent no-underline hover:underline"
         >
           Review connections &amp; access matrix →
@@ -312,7 +313,7 @@ import { V2_APP_URL, V2_LOOP_STEPS, V2_VERIFIED_CONNECTIONS } from '@/data/v2';
             </h2>
           </div>
           <a
-            href="/use-cases"
+            href={withBase('/use-cases')}
             class="text-sm font-semibold text-wb-accent no-underline hover:underline"
           >
             Explore all team workflows →
@@ -334,7 +335,7 @@ import { V2_APP_URL, V2_LOOP_STEPS, V2_VERIFIED_CONNECTIONS } from '@/data/v2';
             </h3>
           </div>
           <a
-            href="/connections"
+            href={withBase('/connections')}
             class="text-sm font-semibold text-wb-accent no-underline hover:underline"
           >
             Technical connection scope →
@@ -429,7 +430,7 @@ import { V2_APP_URL, V2_LOOP_STEPS, V2_VERIFIED_CONNECTIONS } from '@/data/v2';
               <span aria-hidden="true">→</span>
             </a>
             <a
-              href="/connections"
+              href={withBase('/connections')}
               class="wb-btn-secondary inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold no-underline"
             >
               Review connections &amp; access

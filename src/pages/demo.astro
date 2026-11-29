@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import DemoForm from '@/components/interactive/DemoForm';
 import { breadcrumbSchema } from '@/lib/seo';
+import { withBase } from '@/lib/url';
 
 const schemas = [
   breadcrumbSchema([
@@ -20,7 +21,7 @@ const schemas = [
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8">
       <nav aria-label="Breadcrumb" class="mb-6 text-xs text-ink-muted">
         <ol class="flex items-center gap-2 list-none p-0 m-0">
-          <li><a href="/" class="hover:text-ink no-underline text-ink-muted">Home</a></li>
+          <li><a href={withBase('/')} class="hover:text-ink no-underline text-ink-muted">Home</a></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" class="font-semibold text-ink">Request a Demo</li>
         </ol>

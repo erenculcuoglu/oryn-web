@@ -6,6 +6,7 @@ import {
   SAMPLE_ANALYSIS_META,
   type RegionAnalysis,
 } from '@/data/analysis';
+import { withBase } from '@/lib/url';
 
 function formatMillions(val: number): string {
   return `$${val.toFixed(2)}M`;
@@ -350,7 +351,7 @@ export default function FollowUpTrace() {
                 Inspect how Net Sales is defined for both Sales and Finance
               </button>
               <a
-                href={`/demo?question=${encodeURIComponent(shortPrompt)}`}
+                href={withBase(`/demo?question=${encodeURIComponent(shortPrompt)}`)}
                 className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-brand no-underline"
               >
                 Try this with your own numbers
@@ -443,7 +444,7 @@ export default function FollowUpTrace() {
 
         <div className="flex items-center justify-between gap-3 border-t border-line bg-surface-muted/70 px-6 py-3.5">
           <a
-            href="/product#definitions"
+            href={withBase('/product#definitions')}
             className="text-xs font-semibold text-brand hover:underline"
           >
             How definitions &amp; permissions are managed →

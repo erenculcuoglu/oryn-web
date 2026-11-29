@@ -1,5 +1,6 @@
 ---
 import { USE_CASES } from '@/data/use-cases';
+import { withBase } from '@/lib/url';
 ---
 
 <div data-usecase-explorer class="space-y-6">
@@ -135,7 +136,7 @@ import { USE_CASES } from '@/data/use-cases';
                 <p class="mt-0.5 text-sm font-semibold text-ink">“{item.followUpQuestion}”</p>
               </div>
               <a
-                href={`/use-cases#${item.id}`}
+                href={withBase(`/use-cases#${item.id}`)}
                 class="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink hover:text-brand no-underline"
               >
                 See full {item.team} workflow →

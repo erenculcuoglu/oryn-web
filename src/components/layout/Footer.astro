@@ -1,5 +1,6 @@
 ---
 import { FOOTER_NAV, SITE } from '@/data/site';
+import { withBase } from '@/lib/url';
 
 const year = new Date().getFullYear();
 ---
@@ -9,11 +10,11 @@ const year = new Date().getFullYear();
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-5 space-y-4">
         <a
-          href="/"
+          href={withBase('/')}
           class="inline-flex min-h-11 items-center"
           aria-label={`${SITE.name} home`}
         >
-          <img src="/oryn-logo.svg" alt="" width="127" height="40" />
+          <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" />
         </a>
         <p class="max-w-sm text-sm text-ink-secondary leading-relaxed">
           {SITE.description}
@@ -31,7 +32,7 @@ const year = new Date().getFullYear();
           {FOOTER_NAV.product.map((item) => (
             <li>
               <a
-                href={item.href}
+                href={withBase(item.href)}
                 class="text-ink-secondary hover:text-ink transition-colors no-underline"
               >
                 {item.label}
@@ -49,7 +50,7 @@ const year = new Date().getFullYear();
           {FOOTER_NAV.evaluation.map((item) => (
             <li>
               <a
-                href={item.href}
+                href={withBase(item.href)}
                 class="text-ink-secondary hover:text-ink transition-colors no-underline"
               >
                 {item.label}

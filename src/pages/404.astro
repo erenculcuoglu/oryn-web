@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
 ---
 
 <BaseLayout
@@ -17,13 +18,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a
-          href="/"
+          href={withBase('/')}
           class="inline-flex min-h-[48px] items-center rounded-lg oryn-primary px-5 py-3 text-sm font-semibold no-underline"
         >
           Back to Home
         </a>
         <a
-          href="/product"
+          href={withBase('/product')}
           class="inline-flex min-h-[48px] items-center rounded-lg border border-line-strong bg-surface px-5 py-3 text-sm font-semibold text-ink no-underline hover:bg-surface-muted"
         >
           Explore Product
