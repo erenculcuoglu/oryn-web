@@ -28,13 +28,13 @@ export const PRODUCT_CAPABILITIES: readonly ProductCapability[] = [
   },
   {
     id: 'live-dashboards',
-    title: 'Live dashboards (Tiles & Data)',
+    title: 'Live dashboards with in-dashboard Assistant',
     summary:
-      'Pin any chat answer straight to a refreshable dashboard along with its re-runnable Query on a source → Query on the results → Python steps.',
+      'Pin any chat answer straight to a refreshable dashboard along with its re-runnable Query on a source → Query on the results → Python steps — then edit layout, add charts, or ask what stands out directly from the right-side Assistant panel.',
     forAudience: 'Everyone',
     points: [
-      '15 built-in view types: Table, Pivot, Single value, plus 12 chart types.',
-      '17 rolling {start}/{end} period presets that refresh cleanly without re-calling an AI model.',
+      'In-dashboard Assistant: rearrange layout (“Put the single values at the top, side by side.”), add new charts (“Add a chart of the last 12 months”), or ask what stands out.',
+      '15 built-in view types (Table, Pivot, Single value + 12 charts) and 17 rolling {start}/{end} period presets.',
       'Dashboard exports to landscape PDF and multi-sheet Excel; per-tile exports to Excel chart, CSV, and PNG.',
     ],
   },

@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
 
 ## Core Capabilities
 - **Ask & Verify**: Ask plain-English questions against live MySQL, SQL Server, or MCP data, trace drivers with context-preserving follow-ups, and inspect exact SQL query steps and metric formulas.
-- **Live Dashboards (Tiles & Data)**: Pin chat answers with re-runnable Query on a source -> Query on the results -> Python steps, 17 rolling {start}/{end} presets, 15 view types, dashboard PDF/Excel exports, and per-tile CSV/PNG/Excel chart exports.
+- **Live Dashboards (Tiles, Data & Dashboard Assistant)**: Pin chat answers with re-runnable Query on a source -> Query on the results -> Python steps, 17 rolling {start}/{end} presets, 15 view types, dashboard PDF/Excel exports, and an in-dashboard right-side Assistant to edit layouts, add new charts in place, or ask what stands out on the dashboard.
 - **Schedules & Alerts**: Send daily, weekly, or monthly refreshed PDF email reports (with owner failure notifications) and create conditional threshold alerts directly from chat.
 - **Reusable Definitions & Scoped Assistants**: Central Metrics, Glossary, Relations, Lists, and Notes paired with assistants scoped to explicit table allowlists.
 - **Privacy, BYOK & Budgets**: Per-assistant "The model reads the data" setting including Never mode ("Only the schema and the row counts. Tables and charts are produced; no commentary is written. Most closed."), Bring Your Own Key (OpenRouter, Anthropic, OpenAI), cache-excluded token budgets with 80% warnings, and Usage logs.

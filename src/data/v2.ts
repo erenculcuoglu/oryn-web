@@ -286,7 +286,7 @@ export const V2_LOOP_STEPS = [
   {
     num: '02',
     label: 'Keep on a dashboard',
-    short: 'Tiles & Data tabs, 15 views, PDF & Excel export',
+    short: 'Live Tiles & Data, in-dashboard Assistant, PDF & Excel',
     href: '#dashboard',
   },
   {

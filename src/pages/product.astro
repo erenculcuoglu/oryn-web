@@ -183,22 +183,50 @@ const schemas = [
     </div>
   </section>
 
-  <!-- 02. LIVE DASHBOARDS (Tiles & Data) -->
+  <!-- 02. LIVE DASHBOARDS (Tiles, Data & Dashboard Assistant) -->
   <section id="dashboards" class="border-b border-wb-line bg-wb-surface py-16 sm:py-20">
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-8 wb-reveal" data-reveal>
       <div class="max-w-2xl space-y-3">
         <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-accent">
-          02 · Live Dashboards (Tiles &amp; Data)
+          02 · Live Dashboards (Tiles, Data &amp; Assistant)
         </p>
         <h2 class="text-3xl font-bold text-wb-ink">
-          Pin any answer with its re-runnable SQL &amp; Python steps
+          Edit layouts, add charts, or ask what stands out — right inside your dashboard
         </h2>
         <p class="text-base text-wb-ink-2">
           A data set is made from its sources on each refresh; tiles and filters work on the copy
           the dashboard keeps. Switch across 15 views, pick from 17 rolling{' '}
-          <code class="font-mono text-xs text-wb-ink">{'{start}'}/{'{end}'}</code> presets, or
-          export directly to PDF and Excel.
+          <code class="font-mono text-xs text-wb-ink">{'{start}'}/{'{end}'}</code> presets, export
+          to PDF and Excel, or open the right-side <strong class="text-wb-ink">Assistant</strong>{' '}
+          to change the dashboard in plain English.
         </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="wb-card rounded-xl p-5 space-y-1.5">
+          <span class="font-mono text-[11px] font-bold text-wb-accent">ASK ABOUT ITS DATA</span>
+          <h3 class="text-sm font-bold text-wb-ink">“What stands out on this dashboard?”</h3>
+          <p class="text-xs leading-relaxed text-wb-ink-2">
+            Spot anomalies, concentration, or the largest regional shift across all tiles without
+            scanning every chart manually.
+          </p>
+        </div>
+        <div class="wb-card rounded-xl p-5 space-y-1.5">
+          <span class="font-mono text-[11px] font-bold text-wb-accent">EDIT LAYOUT BY CHAT</span>
+          <h3 class="text-sm font-bold text-wb-ink">“Put the single values at the top, side by side.”</h3>
+          <p class="text-xs leading-relaxed text-wb-ink-2">
+            Rearrange KPI cards and charts with one sentence — no drag-and-drop fighting or
+            legacy BI layout menus.
+          </p>
+        </div>
+        <div class="wb-card rounded-xl p-5 space-y-1.5">
+          <span class="font-mono text-[11px] font-bold text-wb-accent">ADD CHARTS IN PLACE</span>
+          <h3 class="text-sm font-bold text-wb-ink">“Add a chart of the last 12 months, month by month.”</h3>
+          <p class="text-xs leading-relaxed text-wb-ink-2">
+            Expand an existing dashboard directly from the side panel without starting over in a
+            separate chat thread.
+          </p>
+        </div>
       </div>
 
       <V2DashboardShowcase client:visible />
