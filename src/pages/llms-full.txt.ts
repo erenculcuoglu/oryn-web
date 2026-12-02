@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '@/data/site';
-import { V2_ANALYSIS_META, V2_NET_SALES_DEF, V2_REGIONS } from '@/data/v2';
+import { V2_NET_SALES_DEF, V2_YOY_META, V2_YOY_MONTHS } from '@/data/v2';
 import { SAMPLE_ACCESS_MATRIX, VERIFIED_CONNECTIONS } from '@/data/connections';
 import { FAQS, PRODUCT_CAPABILITIES } from '@/data/product';
 import { USE_CASES } from '@/data/use-cases';
@@ -22,14 +22,17 @@ export const GET: APIRoute = () => {
       ...cap.points.map((p) => `- ${p}`),
       '',
     ]),
-    '## Sample Follow-Up Investigation (Representative Sample Data)',
-    `- Period: ${V2_ANALYSIS_META.period} (Rolling preset: ${V2_ANALYSIS_META.rollingPreset})`,
-    `- Currency: ${V2_ANALYSIS_META.currency}`,
-    `- Primary Question: "${V2_ANALYSIS_META.primaryQuestion}"`,
-    '- Regional Comparison:',
-    ...V2_REGIONS.map(
-      (r) =>
-        `  - ${r.label}: Oct $${r.octSalesM.toFixed(2)}M, Nov $${r.novSalesM.toFixed(2)}M, Diff ${r.diffK >= 0 ? `+$${r.diffK}K` : `-$${Math.abs(r.diffK)}K`} (${r.pctChange.toFixed(1)}%)`
+    '## Sample YoY Analysis (Oryn Demo Company Data)',
+    `- Period: ${V2_YOY_META.period} (Rolling preset: ${V2_YOY_META.rollingPreset})`,
+    `- Currency: ${V2_YOY_META.currency}`,
+    `- Primary Question: "${V2_YOY_META.primaryQuestion}"`,
+    `- Annual Summary: 2024 $${V2_YOY_META.total2024M.toFixed(2)}M vs. 2025 $${V2_YOY_META.total2025M.toFixed(2)}M (+${V2_YOY_META.totalYoYPct}%)`,
+    `- Sharpest Amount Drop: ${V2_YOY_META.biggestAmountDrop.month} (${V2_YOY_META.biggestAmountDrop.diffK}K, ${V2_YOY_META.biggestAmountDrop.pctChange}%)`,
+    `- Sharpest Percentage Drop: ${V2_YOY_META.biggestPctDrop.month} (${V2_YOY_META.biggestPctDrop.diffK}K, ${V2_YOY_META.biggestPctDrop.pctChange}%)`,
+    '- Monthly Comparison (Jan–Jun):',
+    ...V2_YOY_MONTHS.slice(0, 6).map(
+      (m) =>
+        `  - ${m.month}: 2024 $${m.sales2024M.toFixed(2)}M, 2025 $${m.sales2025M.toFixed(2)}M, Diff ${m.diffK >= 0 ? `+$${m.diffK}K` : `-$${Math.abs(m.diffK)}K`} (${m.pctChange > 0 ? `+${m.pctChange.toFixed(1)}%` : `${m.pctChange.toFixed(1)}%`})`
     ),
     `- Metric Definition (${V2_NET_SALES_DEF.name}, Owner: ${V2_NET_SALES_DEF.owner}):`,
     `  - Formula: \`${V2_NET_SALES_DEF.formula}\``,

@@ -16,7 +16,7 @@ export interface FaqEntry {
 export const PRODUCT_CAPABILITIES: readonly ProductCapability[] = [
   {
     id: 'ask-and-verify',
-    title: 'Ask in plain English & verify every step',
+    title: 'Ask in natural language & verify every step',
     summary:
       'Start with a plain question against live databases. Inspect the numbers, trace drivers with context-preserving follow-ups, and check the exact SQL query steps and metric definitions.',
     forAudience: 'Everyone',
@@ -110,7 +110,7 @@ export const FAQS: readonly FaqEntry[] = [
     audience: 'general',
     question: 'Do I need to know SQL or book a sales call to try Oryn?',
     answer:
-      'No. You can start a free trial directly at app.orynbi.com with built-in sample data or connect your own read-only database in minutes. Ask questions in plain English, pin answers to dashboards, and inspect the underlying SQL whenever you want.',
+      'No. You can start a free trial directly at app.orynbi.com with built-in sample data or connect your own read-only database in minutes. Ask questions in natural language, pin answers to dashboards, and inspect the underlying SQL whenever you want.',
   },
   {
     id: 'solo-vs-team',

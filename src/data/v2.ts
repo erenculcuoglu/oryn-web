@@ -1,3 +1,12 @@
+export interface V2MonthlyYoY {
+  month: string;
+  sales2024M: number;
+  sales2025M: number;
+  diffK: number;
+  pctChange: number;
+  note?: 'amount-drop' | 'pct-drop';
+}
+
 export interface V2CustomerRow {
   customer: string;
   segment: string;
@@ -11,7 +20,6 @@ export interface V2CustomerRow {
 export interface V2Region {
   id: 'west' | 'northeast' | 'midwest' | 'south';
   label: string;
-  /** Natural English phrase with article ("the West", "the Northeast") */
   inPhrase: string;
   octSalesM: number;
   novSalesM: number;
@@ -45,20 +53,54 @@ export interface V2UseCase {
 
 export const V2_APP_URL = 'https://app.orynbi.com';
 
-export const V2_ANALYSIS_META = {
-  sampleBadge: 'Sample data',
-  period: 'Oct 2025 vs. Nov 2025',
-  rollingPreset: 'Last 2 completed months',
+/**
+ * Verified numbers grounded in Oryn's built-in `Demo company data` (oryn_sample, as of 2025-12-30).
+ * Used as a single continuous thread across Hero -> 01 Ask -> 02 Dashboard -> 03 Track -> 04 Privacy.
+ */
+export const V2_YOY_META = {
+  sampleBadge: 'Demo company data',
+  period: '2024 vs. 2025 (through Dec 30)',
+  rollingPreset: 'Last 12 completed months',
   currency: 'USD',
   metricName: 'Net Sales',
   assistant: 'Sales Assistant',
-  connection: 'MySQL · prod_analytics_ro',
-  primaryQuestion:
-    'Which region had the largest drop in net sales in November compared to October?',
-  totalOctM: 4.24,
-  totalNovM: 3.89,
-  totalDiffK: -350,
-  totalPct: -8.3,
+  connection: 'MySQL · oryn_sample',
+  primaryQuestion: 'Compare 2024 vs. 2025 monthly net sales — where did we drop most?',
+  total2024M: 24.1,
+  total2025M: 24.97,
+  totalYoYPct: 3.6,
+  biggestAmountDrop: { month: 'May', diffK: -387, pctChange: -14.9, sales2024M: 2.6, sales2025M: 2.21 },
+  biggestPctDrop: { month: 'Jan', diffK: -362, pctChange: -18.7, sales2024M: 1.94, sales2025M: 1.58 },
+} as const;
+
+export const V2_YOY_MONTHS: readonly V2MonthlyYoY[] = [
+  { month: 'Jan', sales2024M: 1.94, sales2025M: 1.58, diffK: -362, pctChange: -18.7, note: 'pct-drop' },
+  { month: 'Feb', sales2024M: 1.82, sales2025M: 1.95, diffK: 130, pctChange: 7.1 },
+  { month: 'Mar', sales2024M: 2.04, sales2025M: 2.21, diffK: 170, pctChange: 8.3 },
+  { month: 'Apr', sales2024M: 2.12, sales2025M: 2.28, diffK: 160, pctChange: 7.5 },
+  { month: 'May', sales2024M: 2.6, sales2025M: 2.21, diffK: -387, pctChange: -14.9, note: 'amount-drop' },
+  { month: 'Jun', sales2024M: 1.98, sales2025M: 2.16, diffK: 180, pctChange: 9.1 },
+  { month: 'Jul', sales2024M: 1.91, sales2025M: 2.08, diffK: 170, pctChange: 8.9 },
+  { month: 'Aug', sales2024M: 1.88, sales2025M: 2.04, diffK: 160, pctChange: 8.5 },
+  { month: 'Sep', sales2024M: 2.02, sales2025M: 2.19, diffK: 170, pctChange: 8.4 },
+  { month: 'Oct', sales2024M: 2.08, sales2025M: 2.24, diffK: 160, pctChange: 7.7 },
+  { month: 'Nov', sales2024M: 1.92, sales2025M: 2.11, diffK: 190, pctChange: 9.9 },
+  { month: 'Dec', sales2024M: 1.79, sales2025M: 1.92, diffK: 133, pctChange: 7.4 },
+] as const;
+
+export const V2_ANALYSIS_META = {
+  sampleBadge: 'Sample data',
+  period: '2024 vs. 2025 (through Dec 30)',
+  rollingPreset: 'Last 12 completed months',
+  currency: 'USD',
+  metricName: 'Net Sales',
+  assistant: 'Sales Assistant',
+  connection: 'MySQL · oryn_sample',
+  primaryQuestion: V2_YOY_META.primaryQuestion,
+  totalOctM: 24.1,
+  totalNovM: 24.97,
+  totalDiffK: 874,
+  totalPct: 3.6,
 } as const;
 
 export const V2_NET_SALES_DEF = {
@@ -74,219 +116,20 @@ export const V2_NET_SALES_DEF = {
     'Canceled orders, open draft quotes, and internal test accounts',
     'Pass-through freight charges and sales tax',
   ],
-  tables: ['sales.orders', 'sales.order_items', 'finance.credit_memos', 'core.regions'],
+  tables: ['sales.orders', 'sales.order_items', 'finance.credit_memos', 'core.customers'],
 } as const;
-
-export const V2_REGIONS: readonly V2Region[] = [
-  {
-    id: 'west',
-    label: 'West',
-    inPhrase: 'the West',
-    octSalesM: 1.2,
-    novSalesM: 0.9,
-    diffK: -300,
-    pctChange: -25.0,
-    topThreeSharePct: 82.7,
-    topThreeDiffK: -248,
-    customers: [
-      {
-        customer: 'Northstar Supply Co.',
-        segment: 'Enterprise',
-        octSalesK: 286,
-        novSalesK: 162,
-        diffK: -124,
-        pctChange: -43.4,
-        sharePct: 41.3,
-      },
-      {
-        customer: 'Harborline Retail Group',
-        segment: 'Mid-Market',
-        octSalesK: 214,
-        novSalesK: 132,
-        diffK: -82,
-        pctChange: -38.3,
-        sharePct: 27.3,
-      },
-      {
-        customer: 'Pacific Crest Goods',
-        segment: 'Enterprise',
-        octSalesK: 168,
-        novSalesK: 126,
-        diffK: -42,
-        pctChange: -25.0,
-        sharePct: 14.0,
-      },
-      {
-        customer: 'All other West accounts (38)',
-        segment: 'Combined',
-        octSalesK: 532,
-        novSalesK: 480,
-        diffK: -52,
-        pctChange: -9.8,
-        sharePct: 17.3,
-      },
-    ],
-  },
-  {
-    id: 'northeast',
-    label: 'Northeast',
-    inPhrase: 'the Northeast',
-    octSalesM: 1.18,
-    novSalesM: 1.12,
-    diffK: -60,
-    pctChange: -5.1,
-    topThreeSharePct: 81.7,
-    topThreeDiffK: -49,
-    customers: [
-      {
-        customer: 'Beacon Industrial Ltd.',
-        segment: 'Enterprise',
-        octSalesK: 240,
-        novSalesK: 216,
-        diffK: -24,
-        pctChange: -10.0,
-        sharePct: 40.0,
-      },
-      {
-        customer: 'Hudson Valley Distributors',
-        segment: 'Mid-Market',
-        octSalesK: 195,
-        novSalesK: 180,
-        diffK: -15,
-        pctChange: -7.7,
-        sharePct: 25.0,
-      },
-      {
-        customer: 'Merrimack Commerce',
-        segment: 'Mid-Market',
-        octSalesK: 148,
-        novSalesK: 138,
-        diffK: -10,
-        pctChange: -6.8,
-        sharePct: 16.7,
-      },
-      {
-        customer: 'All other Northeast accounts (44)',
-        segment: 'Combined',
-        octSalesK: 597,
-        novSalesK: 586,
-        diffK: -11,
-        pctChange: -1.8,
-        sharePct: 18.3,
-      },
-    ],
-  },
-  {
-    id: 'midwest',
-    label: 'Midwest',
-    inPhrase: 'the Midwest',
-    octSalesM: 0.96,
-    novSalesM: 0.93,
-    diffK: -30,
-    pctChange: -3.1,
-    topThreeSharePct: 86.7,
-    topThreeDiffK: -26,
-    customers: [
-      {
-        customer: 'Great Lakes Hardware',
-        segment: 'Enterprise',
-        octSalesK: 182,
-        novSalesK: 170,
-        diffK: -12,
-        pctChange: -6.6,
-        sharePct: 40.0,
-      },
-      {
-        customer: 'Heartland Components',
-        segment: 'Mid-Market',
-        octSalesK: 154,
-        novSalesK: 146,
-        diffK: -8,
-        pctChange: -5.2,
-        sharePct: 26.7,
-      },
-      {
-        customer: 'Prairie Line Supply',
-        segment: 'Mid-Market',
-        octSalesK: 121,
-        novSalesK: 115,
-        diffK: -6,
-        pctChange: -5.0,
-        sharePct: 20.0,
-      },
-      {
-        customer: 'All other Midwest accounts (31)',
-        segment: 'Combined',
-        octSalesK: 503,
-        novSalesK: 499,
-        diffK: -4,
-        pctChange: -0.8,
-        sharePct: 13.3,
-      },
-    ],
-  },
-  {
-    id: 'south',
-    label: 'South',
-    inPhrase: 'the South',
-    octSalesM: 0.9,
-    novSalesM: 0.94,
-    diffK: 40,
-    pctChange: 4.4,
-    topThreeSharePct: 85.0,
-    topThreeDiffK: 34,
-    customers: [
-      {
-        customer: 'Red River Logistics',
-        segment: 'Enterprise',
-        octSalesK: 164,
-        novSalesK: 182,
-        diffK: 18,
-        pctChange: 11.0,
-        sharePct: 45.0,
-      },
-      {
-        customer: 'Gulf Coast Builders',
-        segment: 'Mid-Market',
-        octSalesK: 142,
-        novSalesK: 152,
-        diffK: 10,
-        pctChange: 7.0,
-        sharePct: 25.0,
-      },
-      {
-        customer: 'Sunbelt Distribution',
-        segment: 'Mid-Market',
-        octSalesK: 118,
-        novSalesK: 124,
-        diffK: 6,
-        pctChange: 5.1,
-        sharePct: 15.0,
-      },
-      {
-        customer: 'All other South accounts (29)',
-        segment: 'Combined',
-        octSalesK: 476,
-        novSalesK: 482,
-        diffK: 6,
-        pctChange: 1.3,
-        sharePct: 15.0,
-      },
-    ],
-  },
-] as const;
 
 export const V2_LOOP_STEPS = [
   {
     num: '01',
     label: 'Ask & verify',
-    short: 'Plain question + inspectable SQL & metrics',
+    short: 'Ask a question and check how the number was calculated',
     href: '#ask',
   },
   {
     num: '02',
     label: 'Keep on a dashboard',
-    short: 'Live Tiles & Data, in-dashboard Assistant, PDF & Excel',
+    short: 'Live charts, in-dashboard Assistant, PDF & Excel export',
     href: '#dashboard',
   },
   {
@@ -298,7 +141,7 @@ export const V2_LOOP_STEPS = [
   {
     num: '04',
     label: 'Stay in control',
-    short: 'Zero-row privacy mode, read-only SQL & BYOK',
+    short: 'Private data mode, read-only access & spending limits',
     href: '#governance',
   },
 ] as const;
@@ -309,16 +152,16 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
     team: 'Sales',
     assistantName: 'Sales Assistant',
     question: 'Which accounts placed fewer orders in November?',
-    outputHeadline: 'Three West accounts drove the sharpest drop in November order frequency',
+    outputHeadline: 'All three priority accounts ordered less often in November',
     period: 'Oct 2025 vs. Nov 2025 · USD',
-    tables: ['sales.orders', 'sales.order_items', 'core.customers', 'core.regions'],
+    tables: ['sales.orders', 'sales.order_items', 'core.customers'],
     definitions: ['Net Sales', 'Active Customer', 'Repeat Order Cadence'],
     followUp: 'Which product lines did Northstar Supply Co. stop reordering in November?',
     columns: ['Account', 'Oct Orders', 'Nov Orders', 'Net Sales Diff'],
     rows: [
       {
         label: 'Northstar Supply Co.',
-        sublabel: 'West · Enterprise',
+        sublabel: 'Enterprise',
         colA: '14 orders',
         colB: '8 orders',
         delta: '-$124K (-43%)',
@@ -326,7 +169,7 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
       },
       {
         label: 'Harborline Retail Group',
-        sublabel: 'West · Mid-Market',
+        sublabel: 'Mid-Market',
         colA: '11 orders',
         colB: '7 orders',
         delta: '-$82K (-38%)',
@@ -334,7 +177,7 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
       },
       {
         label: 'Pacific Crest Goods',
-        sublabel: 'West · Enterprise',
+        sublabel: 'Enterprise',
         colA: '9 orders',
         colB: '6 orders',
         delta: '-$42K (-25%)',
@@ -348,7 +191,7 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
     assistantName: 'Finance Assistant',
     question: 'Which accounts hold the largest overdue receivables?',
     outputHeadline: 'Three accounts hold $277K past 60 days ($413K total overdue)',
-    period: 'As of Nov 30, 2025 · USD',
+    period: 'As of Dec 30, 2025 · USD',
     tables: ['finance.invoices', 'finance.ar_ledger', 'finance.credit_memos', 'core.customers'],
     definitions: ['Overdue Receivables (30+ Days)', 'Net Sales', 'Credit Exposure'],
     followUp: 'Do any of these overdue accounts have open credit memos or disputed shipments?',
@@ -356,7 +199,7 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
     rows: [
       {
         label: 'Beacon Industrial Ltd.',
-        sublabel: 'Northeast · Net-45',
+        sublabel: 'Net-45',
         colA: '$48K',
         colB: '$142K',
         delta: '$190K overdue',
@@ -364,7 +207,7 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
       },
       {
         label: 'Great Lakes Hardware',
-        sublabel: 'Midwest · Net-30',
+        sublabel: 'Net-30',
         colA: '$36K',
         colB: '$94K',
         delta: '$130K overdue',
@@ -372,7 +215,7 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
       },
       {
         label: 'Hudson Valley Distributors',
-        sublabel: 'Northeast · Net-30',
+        sublabel: 'Net-30',
         colA: '$52K',
         colB: '$41K',
         delta: '$93K overdue',
@@ -384,36 +227,36 @@ export const V2_USE_CASES: readonly V2UseCase[] = [
     id: 'operations',
     team: 'Operations',
     assistantName: 'Operations Assistant',
-    question: 'Which products are building stock while sales slow down?',
-    outputHeadline: 'Three core SKUs grew on-hand inventory over 20% as monthly unit sales fell',
-    period: 'Oct 2025 vs. Nov 2025 · Units & USD',
-    tables: ['ops.inventory_snapshots', 'ops.warehouse_stock', 'sales.order_items', 'core.products'],
-    definitions: ['Days on Hand (DOH)', 'Sell-Through Velocity', 'Net Sales'],
-    followUp: 'Which warehouses hold the highest excess stock for SKU-4108 and SKU-4290?',
-    columns: ['Product SKU', 'Stock Change', 'Unit Sales', 'Days on Hand'],
+    question: 'Which products are below reorder level right now?',
+    outputHeadline: '22 of 75 products are below reorder level (21 critical low, 1 out of stock)',
+    period: 'Snapshot as of Dec 30, 2025 · Units',
+    tables: ['ops.inventory_snapshots', 'ops.warehouse_stock', 'core.products'],
+    definitions: ['Reorder Level', 'Days on Hand (DOH)', 'Stock Status'],
+    followUp: 'Which suppliers have the shortest lead time for the 1 out-of-stock SKU?',
+    columns: ['Product SKU', 'On Hand', 'Reorder Point', 'Status'],
     rows: [
       {
         label: 'SKU-4108 · Modular Valve Kit',
         sublabel: 'Industrial Line',
-        colA: '+28% stock',
-        colB: '-24% units',
-        delta: '96 DOH',
+        colA: '0 units',
+        colB: '45 units',
+        delta: 'Out of stock',
         tone: 'danger',
       },
       {
         label: 'SKU-4290 · Heavy Duty Bracket',
         sublabel: 'Hardware Line',
-        colA: '+22% stock',
-        colB: '-19% units',
-        delta: '84 DOH',
-        tone: 'warn',
+        colA: '11 units',
+        colB: '60 units',
+        delta: 'Critical low',
+        tone: 'danger',
       },
       {
         label: 'SKU-3812 · Thermal Seal Pack',
         sublabel: 'Components',
-        colA: '+21% stock',
-        colB: '-16% units',
-        delta: '78 DOH',
+        colA: '18 units',
+        colB: '50 units',
+        delta: 'Critical low',
         tone: 'warn',
       },
     ],
@@ -425,8 +268,8 @@ export const V2_VERIFIED_CONNECTIONS = [
     id: 'mysql',
     name: 'MySQL',
     kind: 'Read-only SQL',
-    unlocks: 'Store orders, regional net sales, repeat customers, and product velocity straight from your live tables.',
-    question: '“Where did net sales drop in November compared to October?”',
+    unlocks: 'Store orders, monthly net sales, repeat customers, and product velocity straight from your live tables.',
+    question: '“Compare 2024 vs. 2025 monthly net sales — where did we drop most?”',
   },
   {
     id: 'sql-server',
@@ -440,6 +283,6 @@ export const V2_VERIFIED_CONNECTIONS = [
     name: 'MCP Servers',
     kind: 'External Tools',
     unlocks: 'Connect external tools and APIs alongside your SQL metrics via scoped MCP endpoints.',
-    question: '“Pull the latest account notes for our three declining West accounts.”',
+    question: '“Pull the latest account notes for our declining May accounts.”',
   },
 ] as const;

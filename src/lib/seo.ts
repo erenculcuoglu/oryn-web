@@ -46,9 +46,9 @@ export function softwareApplicationSchema(): JsonLdNode {
     operatingSystem: 'Web',
     url: SITE.appUrl,
     description:
-      'Governed analytics workbench for MySQL, SQL Server, and MCP. Ask live databases in plain English using your own metric definitions, pin answers to refreshable dashboards, schedule PDF email reports, set conditional alerts, and protect row data with Never privacy mode and BYOK.',
+      'Governed analytics workbench for MySQL, SQL Server, and MCP. Ask live databases in natural language using your own metric definitions, pin answers to refreshable dashboards, schedule PDF email reports, set conditional alerts, and protect row data with Never privacy mode and BYOK.',
     featureList: [
-      'Plain-English querying with follow-up trace and inspectable SQL steps',
+      'Natural-language querying with follow-up trace and inspectable SQL steps',
       'Live dashboards with Tiles & Data tabs, in-dashboard Assistant for editing layouts & adding charts by chat, 15 visualization views, and PDF/Excel exports',
       'Re-runnable Query on a source -> Query on the results -> Python steps with 17 rolling period presets',
       'Scheduled dashboard email reports and chat-created conditional alerts',

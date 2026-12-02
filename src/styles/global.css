@@ -442,7 +442,9 @@ h4 {
 }
 
 /* =========================================================
-   Purposeful Workbench Motion System
+   Purposeful Workbench Motion System (modern-web-guidance: motion)
+   Static final states by default; spatial/persistent animations opt in
+   under @media (prefers-reduced-motion: no-preference).
    ========================================================= */
 
 @keyframes wb-panel-enter {
@@ -465,6 +467,24 @@ h4 {
   }
 }
 
+@keyframes wb-bar-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes wb-line-draw {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @keyframes wb-progress-fill {
   from {
     transform: scaleX(0);
@@ -483,6 +503,66 @@ h4 {
   }
 }
 
+@keyframes wb-packet-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes wb-packet-block {
+  0% {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  35% {
+    opacity: 1;
+    transform: translateX(-2px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes wb-area-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wb-ring-ping {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
 @keyframes wb-subtle-pulse {
   0%, 100% {
     opacity: 1;
@@ -494,18 +574,53 @@ h4 {
   }
 }
 
+.wb-area-fade {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-area-fade 650ms var(--wb-ease) 180ms both;
+  }
+}
+
+.wb-ring-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-ring-ping 2.2s var(--wb-ease) infinite;
+  }
+}
+
 .wb-panel-enter {
-  animation: wb-panel-enter 240ms var(--wb-ease) both;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-panel-enter 240ms var(--wb-ease) both;
+  }
 }
 
 .wb-bar-grow {
   transform-origin: left center;
-  animation: wb-bar-grow 480ms var(--wb-ease) both;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-bar-grow 480ms var(--wb-ease) both;
+  }
+}
+
+.wb-bar-rise {
+  transform-origin: center bottom;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-bar-rise 520ms var(--wb-ease) both;
+  }
+}
+
+.wb-line-draw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-line-draw 780ms var(--wb-ease) both;
+  }
 }
 
 .wb-tab-progress {
   transform-origin: left center;
-  animation: wb-progress-fill 5500ms linear forwards;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-progress-fill 5500ms linear forwards;
+  }
 }
 
 .wb-tab-progress.is-paused {
@@ -514,18 +629,41 @@ h4 {
 
 .wb-flow-line {
   stroke-dasharray: 4 4;
-  animation: wb-flow-dash 1.4s linear infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-flow-dash 1.4s linear infinite;
+  }
+}
+
+.wb-packet-slide {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-packet-slide 2.2s var(--wb-ease) infinite;
+  }
+}
+
+.wb-packet-block {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-packet-block 2.2s var(--wb-ease) infinite;
+  }
 }
 
 .wb-status-dot {
-  animation: wb-subtle-pulse 2.4s ease-in-out infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wb-subtle-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+.wb-motion-paused,
+.wb-motion-paused * {
+  animation-play-state: paused !important;
 }
 
 /* Smooth CSS accordion / collapsible reveal */
 .wb-collapse {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms var(--wb-ease);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: grid-template-rows 260ms var(--wb-ease);
+  }
 }
 .wb-collapse[data-open="true"] {
   grid-template-rows: 1fr;
@@ -538,15 +676,19 @@ h4 {
 .wb-reveal {
   opacity: 1;
   transform: none;
-  transition: opacity 280ms var(--wb-ease), transform 280ms var(--wb-ease);
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 280ms var(--wb-ease), transform 280ms var(--wb-ease);
+  }
 }
-html.wb-motion-ready .wb-reveal:not(.is-visible) {
-  opacity: 0.18;
-  transform: translateY(8px);
-}
-html.wb-motion-ready .wb-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  html.wb-motion-ready .wb-reveal:not(.is-visible) {
+    opacity: 0.18;
+    transform: translateY(8px);
+  }
+  html.wb-motion-ready .wb-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Native <dialog> with modern @starting-style entry/exit */
@@ -565,8 +707,13 @@ dialog.wb-dialog {
   transition:
     opacity 170ms var(--wb-ease),
     transform 170ms var(--wb-ease),
-    overlay 170ms allow-discrete,
-    display 170ms allow-discrete;
+    overlay 170ms,
+    display 170ms;
+  transition-behavior: allow-discrete;
+}
+
+dialog.wb-dialog:modal {
+  overscroll-behavior: contain;
 }
 
 dialog.wb-dialog[open] {
@@ -586,11 +733,14 @@ dialog.wb-dialog[open] {
 dialog.wb-dialog::backdrop {
   background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
   opacity: 0;
   transition:
     opacity 170ms ease,
-    overlay 170ms allow-discrete,
-    display 170ms allow-discrete;
+    overlay 170ms,
+    display 170ms;
+  transition-behavior: allow-discrete;
 }
 
 dialog.wb-dialog[open]::backdrop {
@@ -607,15 +757,9 @@ dialog.wb-dialog[open]::backdrop {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  html.wb-motion-ready .wb-reveal:not(.is-visible) {
-    opacity: 1;
+  dialog.wb-dialog {
     transform: none;
+    transition: opacity 120ms ease, overlay 120ms, display 120ms;
+    transition-behavior: allow-discrete;
   }
 }

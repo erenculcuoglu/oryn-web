@@ -110,14 +110,6 @@ function isActive(href: string, pathname: string): boolean {
             href={SITE.appUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden sm:inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-sm font-semibold text-wb-ink-2 no-underline transition-colors hover:bg-wb-subtle hover:text-wb-ink"
-          >
-            Sign in
-          </a>
-          <a
-            href={SITE.appUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             class="wb-btn-primary inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold no-underline"
           >
             Start free trial
@@ -159,16 +151,6 @@ function isActive(href: string, pathname: string): boolean {
                     </li>
                   );
                 })}
-                <li class="border-t border-wb-line pt-1">
-                  <a
-                    href={SITE.appUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="block rounded-lg px-3 py-2 font-semibold text-wb-accent no-underline hover:bg-wb-accent-soft"
-                  >
-                    Sign in to Oryn →
-                  </a>
-                </li>
               </ul>
             </div>
           </details>
@@ -189,9 +171,6 @@ function isActive(href: string, pathname: string): boolean {
             </a>
             <p class="max-w-sm text-sm leading-relaxed text-wb-ink-2">
               {SITE.description}
-            </p>
-            <p class="font-mono text-xs text-wb-ink-3">
-              Verified connections: MySQL · SQL Server · MCP
             </p>
           </div>
 
@@ -242,9 +221,8 @@ function isActive(href: string, pathname: string): boolean {
           </div>
         </div>
 
-        <div class="mt-12 flex flex-col gap-3 border-t border-wb-line pt-6 text-xs text-wb-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="mt-12 border-t border-wb-line pt-6 text-xs text-wb-ink-3">
           <p>&copy; {year} {SITE.name}. All rights reserved.</p>
-          <p>Sample metrics shown across previews are marked as representative sample data.</p>
         </div>
       </div>
     </footer>
