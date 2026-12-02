@@ -18,7 +18,7 @@ export const PRODUCT_CAPABILITIES: readonly ProductCapability[] = [
     id: 'ask-and-verify',
     title: 'Ask in natural language & verify every step',
     summary:
-      'Start with a plain question against live databases. Inspect the numbers, trace drivers with context-preserving follow-ups, and check the exact SQL query steps and metric definitions.',
+      'Start with a natural-language question against live databases. Inspect the numbers, trace drivers with context-preserving follow-ups, and check the exact SQL query steps and metric definitions.',
     forAudience: 'Everyone',
     points: [
       'No need to memorize database schemas, table joins, or SQL syntax.',
@@ -78,45 +78,45 @@ export const PRODUCT_CAPABILITIES: readonly ProductCapability[] = [
 
 export const FAQS: readonly FaqEntry[] = [
   {
+    id: 'how-oryn-picks-format',
+    audience: 'general',
+    question: 'How does Oryn decide whether to show a chart, table, pivot, or forecast?',
+    answer:
+      'Just ask your question in natural language. Oryn reads your question, queries your live data, and automatically chooses the clearest answer format — whether that is a comparison chart, a ranked table, a cross-tab pivot, or a forecast with concrete recommendations.',
+  },
+  {
     id: 'never-privacy-mode',
     audience: 'it',
     question: 'Does the AI model have to see my database rows?',
     answer:
-      'No. Under Assistants → Model → The model reads the data, you can set any assistant to Never ("Only the schema and the row counts. Tables and charts are produced; no commentary is written. Most closed."). In that mode, zero customer, invoice, or revenue rows are sent to the model.',
-  },
-  {
-    id: 'which-tables-can-assistant-see',
-    audience: 'it',
-    question: 'Which tables can an assistant see?',
-    answer:
-      'Only the exact tables you explicitly allowlist for that assistant. For example, a Sales Assistant can be scoped to sales.orders, sales.order_items, core.customers, and core.regions while finance ledgers and HR tables remain completely inaccessible.',
-  },
-  {
-    id: 'byok-and-token-budgets',
-    audience: 'it',
-    question: 'Which AI models are supported and how do I control token costs?',
-    answer:
-      'Oryn supports Bring Your Own Key (BYOK) for OpenRouter, Anthropic, and OpenAI (each key is tested before saving). You can set daily, weekly, or monthly token caps at the organization and assistant levels (cached reads excluded, 80% warning) and inspect Questions, Tokens, and People who asked in Usage.',
+      'No. You can set any assistant to Never privacy mode so only your table structure and row counts are shared. Tables and charts are still produced inside your workspace without sending customer, invoice, or revenue rows to the AI model.',
   },
   {
     id: 'what-data-sources-are-supported',
     audience: 'it',
-    question: 'Which data connections does Oryn support today?',
+    question: 'Which databases and tools can I connect today?',
     answer:
-      'Oryn actively connects to MySQL and SQL Server databases (including ERP databases) and external tools via MCP (Model Context Protocol). No data migration or ETL copy is required.',
+      'Oryn connects directly to MySQL, SQL Server (including ERP databases), and external tools via MCP servers. Connections use a read-only database user and require no ETL pipeline or data copy.',
   },
   {
     id: 'do-users-need-sql-or-demo-call',
     audience: 'general',
     question: 'Do I need to know SQL or book a sales call to try Oryn?',
     answer:
-      'No. You can start a free trial directly at app.orynbi.com with built-in sample data or connect your own read-only database in minutes. Ask questions in natural language, pin answers to dashboards, and inspect the underlying SQL whenever you want.',
+      'No. You can start a free trial directly at app.orynbi.com using built-in demo data or connect your own read-only database in minutes. Ask questions in natural language, save answers to live dashboards, or e-mail PDFs straight to teammates.',
+  },
+  {
+    id: 'byok-and-token-budgets',
+    audience: 'it',
+    question: 'Can I use my own AI model key and control token limits?',
+    answer:
+      'Yes. Oryn supports Bring Your Own Key (BYOK) for OpenRouter, Anthropic, and OpenAI, lets you set daily, weekly, or monthly token caps, and shows every question and token in Usage — with cached tokens excluded from your limits.',
   },
   {
     id: 'solo-vs-team',
     audience: 'general',
-    question: 'Is Oryn only for large companies, or can a solo operator use it?',
+    question: 'Is Oryn only for large teams, or can a solo founder use it?',
     answer:
-      'Both. A solo e-commerce founder can connect a live MySQL store database to track weekly orders, repeat buyers, and stock levels, while larger teams can share dashboards internally, separate assistants by department, and enforce strict metric definitions and access scopes.',
+      'Both. A solo founder can connect a live store or ERP database to track weekly sales, overdue invoices, and stock levels, while larger teams can scope separate assistants per department with shared metric definitions.',
   },
 ] as const;

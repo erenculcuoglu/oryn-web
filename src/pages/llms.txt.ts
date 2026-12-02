@@ -27,10 +27,7 @@ ${VERIFIED_CONNECTIONS.map((c) => `- **${c.name}** (${c.category}): ${c.summary}
 ${USE_CASES.map((u) => `- **${u.team}**: "${u.question}" — ${u.shortBenefit}`).join('\n')}
 
 ## Pages
-- [Home](${SITE.url}/): Interactive 4-step workbench overview, follow-up trace, live dashboard & Data steps preview, schedules & alerts, and Never privacy flow.
-- [Product](${SITE.url}/product): Full 4+1 walkthrough covering querying, dashboards, schedules & alerts, reusable definitions, and privacy/BYOK governance.
-- [Use Cases](${SITE.url}/use-cases): Sales/store revenue, cash flow/receivables, and inventory/operations workflows.
-- [Connections & Access](${SITE.url}/connections): MySQL, SQL Server, MCP setup, and per-assistant table access matrix.
+- [Home](${SITE.url}/): Interactive workbench overview, 5 AI-selected answer formats (comparison charts, ranked tables, inline bar tables, pivots, forecasts & recommendations), live dashboards, scheduled emails & alerts, Never privacy mode, 3-step database setup, instant share & export, usage transparency, and FAQ.
 - [Full Machine-Readable Reference](${SITE.url}/llms-full.txt)
 `;
 

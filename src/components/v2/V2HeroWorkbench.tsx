@@ -136,36 +136,44 @@ export default function V2HeroWorkbench() {
         </button>
       </div>
 
-      {/* App Shell: Left Icon Rail + Single-Cell Grid Stage (locked to Ask panel height -> 0px layout shift) */}
+      {/* App Shell: Interactive Left Icon Rail + Single-Cell Grid Stage (locked to Ask panel height -> 0px layout shift) */}
       <div className="flex">
         <div
-          aria-hidden="true"
+          aria-label="Preview shortcuts"
           className="hidden sm:flex w-12 shrink-0 flex-col items-center gap-2 border-r border-wb-line bg-wb-subtle/40 py-4"
         >
-          {[
-            { id: 'ask' as const, icon: MessageSquareText },
-            { id: 'dashboard' as const, icon: LayoutDashboard },
-            { id: 'email' as const, icon: Bell },
-            { id: 'alert' as const, icon: BarChart2 },
-          ].map((rail, i) => {
-            const Icon = rail.icon;
-            const active =
-              (i === 0 && activeMode === 'ask') ||
-              (i === 1 && activeMode === 'dashboard') ||
-              (i === 2 && (activeMode === 'email' || activeMode === 'alert'));
+          {MODES.map((mode) => {
+            const Icon = mode.icon;
+            const active = activeMode === mode.id;
             return (
-              <span
-                key={rail.id}
-                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => handleSelectMode(mode.id)}
+                aria-label={mode.label}
+                aria-pressed={active}
+                title={mode.label}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                   active
-                    ? 'border border-wb-accent-line bg-wb-accent-soft text-wb-accent'
-                    : 'text-wb-ink-3'
+                    ? 'border-wb-accent-line bg-wb-accent-soft text-wb-accent'
+                    : 'border-transparent text-wb-ink-3 hover:bg-wb-subtle hover:text-wb-ink'
                 }`}
               >
-                <Icon className="h-4 w-4" />
-              </span>
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </button>
             );
           })}
+
+          <span className="my-0.5 h-px w-5 bg-wb-line" aria-hidden="true" />
+
+          <a
+            href="#usage"
+            aria-label="Scroll to Usage and Limits"
+            title="Usage & Limits"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-wb-ink-3 transition-colors hover:border-wb-accent-line hover:bg-wb-accent-soft hover:text-wb-accent"
+          >
+            <BarChart2 className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
         {/* All panels share grid-area 1/1; Ask sets the exact intrinsic height across every breakpoint */}

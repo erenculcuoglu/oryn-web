@@ -1,23 +1,26 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqAccordion from '@/components/ui/FaqAccordion.astro';
 import V2HeroWorkbench from '@/components/v2/V2HeroWorkbench';
-import V2FollowUpTrace from '@/components/v2/V2FollowUpTrace';
+import V2CapabilitiesShowcase from '@/components/v2/V2CapabilitiesShowcase';
 import V2DashboardShowcase from '@/components/v2/V2DashboardShowcase';
 import V2TrackShowcase from '@/components/v2/V2TrackShowcase';
 import V2PrivacyFlow from '@/components/v2/V2PrivacyFlow';
-import V2UseCaseTabs from '@/components/v2/V2UseCaseTabs';
+import V2ConnectWalkthrough from '@/components/v2/V2ConnectWalkthrough';
 import V2ShareAnswerPreview from '@/components/v2/V2ShareAnswerPreview';
 import V2UsagePreview from '@/components/v2/V2UsagePreview';
+import V2SuggestedQuestionsPreview from '@/components/v2/V2SuggestedQuestionsPreview';
 import { SITE } from '@/data/site';
-import { V2_VERIFIED_CONNECTIONS } from '@/data/v2';
-import { softwareApplicationSchema } from '@/lib/seo';
-import { withBase } from '@/lib/url';
+import { FAQS } from '@/data/product';
+import { faqPageSchema, softwareApplicationSchema } from '@/lib/seo';
+
+const schemas = [softwareApplicationSchema(), faqPageSchema(FAQS)];
 ---
 
 <BaseLayout
   title="Oryn — Ask Your Data Once. Keep Track of What Matters."
   description={SITE.description}
-  schemas={[softwareApplicationSchema()]}
+  schemas={schemas}
 >
   <!-- HERO -->
   <section class="wb-dark wb-sky overflow-hidden border-b border-wb-line">
@@ -48,7 +51,7 @@ import { withBase } from '@/lib/url';
               href="#ask"
               class="wb-btn-secondary inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold no-underline"
             >
-              See how it works
+              See real examples
             </a>
           </div>
         </div>
@@ -60,23 +63,23 @@ import { withBase } from '@/lib/url';
     </div>
   </section>
 
-  <!-- 01 · ASK & VERIFY -->
+  <!-- 01 · ASK & ANALYZE (Use Cases target) -->
   <section id="ask" class="border-b border-wb-line py-16 sm:py-20">
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-7 wb-reveal" data-reveal>
-      <div class="max-w-xl space-y-2">
+      <div class="max-w-2xl space-y-2">
         <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-accent">
-          01 · Ask
+          01 · Ask &amp; Analyze
         </p>
         <h2 class="text-3xl font-bold tracking-tight text-wb-ink sm:text-4xl">
-          Ask in natural language.
+          Just ask. Oryn picks the right format for you.
         </h2>
         <p class="text-base text-wb-ink-2">
-          Get a clear answer and chart using your company’s own definitions — and check how any
-          number was calculated.
+          Whether a question calls for a comparison chart, a ranked table, a pivot, or a forecast
+          with clear next steps, Oryn analyzes your live data and chooses how to present it.
         </p>
       </div>
 
-      <V2FollowUpTrace client:visible />
+      <V2CapabilitiesShowcase client:visible />
     </div>
   </section>
 
@@ -120,7 +123,7 @@ import { withBase } from '@/lib/url';
     </div>
   </section>
 
-  <!-- 04 · PRIVACY & CONTROL -->
+  <!-- 04 · PRIVACY & CONTROL (Privacy target) -->
   <section id="governance" class="border-b border-wb-line bg-wb-surface py-16 sm:py-20">
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-7 wb-reveal" data-reveal>
       <div class="max-w-xl space-y-2">
@@ -140,46 +143,27 @@ import { withBase } from '@/lib/url';
     </div>
   </section>
 
-  <!-- REAL WORKFLOWS + CONNECTIONS -->
-  <section id="teams" class="border-b border-wb-line py-16 sm:py-20">
-    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-12 wb-reveal" data-reveal>
-      <div class="space-y-6">
-        <div class="max-w-xl space-y-2">
-          <h2 class="text-3xl font-bold tracking-tight text-wb-ink sm:text-4xl">
-            Questions teams ask every week
-          </h2>
-        </div>
-
-        <V2UseCaseTabs client:visible />
+  <!-- SUPPORTED DATABASES & SETUP (Supported Databases target) -->
+  <section id="connections" class="border-b border-wb-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-7 wb-reveal" data-reveal>
+      <div class="max-w-xl space-y-2">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-accent">
+          Setup in Minutes
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight text-wb-ink sm:text-4xl">
+          Connect your database in three simple steps.
+        </h2>
+        <p class="text-base text-wb-ink-2">
+          Pick MySQL, SQL Server, or an MCP server, click <strong class="text-wb-ink">Test connection</strong>,
+          and Oryn scans your tables, columns, and relations automatically.
+        </p>
       </div>
 
-      <!-- Minimal Connections Strip -->
-      <div class="space-y-5 border-t border-wb-line pt-10">
-        <div class="flex flex-wrap items-baseline justify-between gap-3">
-          <h3 class="text-xl font-bold tracking-tight text-wb-ink">
-            Connect your existing database in minutes
-          </h3>
-          <a
-            href={withBase('/connections')}
-            class="text-sm font-semibold text-wb-accent no-underline hover:underline"
-          >
-            Connection details →
-          </a>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-3">
-          {V2_VERIFIED_CONNECTIONS.map((conn) => (
-            <div class="wb-card rounded-2xl p-5 space-y-1.5">
-              <h4 class="text-base font-bold text-wb-ink">{conn.name}</h4>
-              <p class="text-sm leading-relaxed text-wb-ink-2">{conn.unlocks}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <V2ConnectWalkthrough client:visible />
     </div>
   </section>
 
-  <!-- INSTANT SHARE & EXPORT (Copy, Excel/PDF, Email a Colleague) -->
+  <!-- INSTANT SHARE & EXPORT (Features target — Copy, Excel/PDF, Email a Colleague) -->
   <section id="share" class="border-b border-wb-line bg-wb-surface py-16 sm:py-20">
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-7 wb-reveal" data-reveal>
       <div class="max-w-xl space-y-2">
@@ -199,15 +183,35 @@ import { withBase } from '@/lib/url';
     </div>
   </section>
 
-  <!-- USAGE & COST TRANSPARENCY (Quiet close before CTA) -->
-  <section id="usage" class="border-b border-wb-line py-16 sm:py-20">
+  <!-- SUGGESTED QUESTIONS (Contextual Follow-up Prompts) -->
+  <section id="suggested-questions" class="border-b border-wb-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-7 wb-reveal" data-reveal>
+      <div class="max-w-xl space-y-2">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-accent">
+          Smart Follow-Ups
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight text-wb-ink sm:text-4xl">
+          Suggested Questions
+        </h2>
+        <p class="text-base text-wb-ink-2">
+          Every answer comes with smart next questions tailored to your result — drill down by SKU,
+          uncover what changed, or turn the answer into a live dashboard in one click.
+        </p>
+      </div>
+
+      <V2SuggestedQuestionsPreview client:visible />
+    </div>
+  </section>
+
+  <!-- USAGE & COST TRANSPARENCY -->
+  <section id="usage" class="border-b border-wb-line bg-wb-surface py-16 sm:py-20">
     <div class="mx-auto max-w-[76rem] px-4 sm:px-8 space-y-7 wb-reveal" data-reveal>
       <div class="max-w-xl space-y-2">
         <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-ink-3">
           Usage &amp; Limits
         </p>
         <h2 class="text-3xl font-bold tracking-tight text-wb-ink sm:text-4xl">
-          Every question and token, in plain view.
+          Every question and token, in clear view.
         </h2>
         <p class="text-base text-wb-ink-2">
           Track how many questions your team asks, see how much caching saves, and open any
@@ -216,6 +220,22 @@ import { withBase } from '@/lib/url';
       </div>
 
       <V2UsagePreview client:visible />
+    </div>
+  </section>
+
+  <!-- FREQUENTLY ASKED QUESTIONS -->
+  <section id="faq" class="border-b border-wb-line py-16 sm:py-20">
+    <div class="mx-auto max-w-[54rem] px-4 sm:px-8 space-y-8 wb-reveal" data-reveal>
+      <div class="space-y-2 text-center">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-wb-ink-3">
+          Common Questions
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight text-wb-ink sm:text-4xl">
+          Frequently asked questions
+        </h2>
+      </div>
+
+      <FaqAccordion entries={FAQS} groupName="home-faq" />
     </div>
   </section>
 
@@ -240,10 +260,10 @@ import { withBase } from '@/lib/url';
             <span aria-hidden="true">→</span>
           </a>
           <a
-            href={withBase('/connections')}
+            href="#ask"
             class="wb-btn-secondary inline-flex min-h-[48px] items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold no-underline"
           >
-            Security &amp; connections
+            See real examples
           </a>
         </div>
       </div>

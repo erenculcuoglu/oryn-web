@@ -15,23 +15,25 @@ export const SITE = {
 } as const;
 
 export const PRIMARY_NAV: readonly NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Product', href: '/product' },
-  { label: 'Use Cases', href: '/use-cases' },
-  { label: 'Connections & Access', href: '/connections' },
+  { label: 'Use Cases', href: '/#ask' },
+  { label: 'Privacy', href: '/#governance' },
+  { label: 'Supported Databases', href: '/#connections' },
+  { label: 'Features', href: '/#share' },
 ] as const;
 
 export const FOOTER_NAV = {
   workflow: [
-    { label: 'Ask & Verify', href: '/#ask' },
+    { label: 'Use Cases', href: '/#ask' },
     { label: 'Live Dashboards', href: '/#dashboard' },
     { label: 'Schedules & Alerts', href: '/#track' },
     { label: 'Privacy & Control', href: '/#governance' },
   ],
   explore: [
-    { label: 'Product Overview', href: '/product' },
-    { label: 'Use Cases', href: '/use-cases' },
-    { label: 'Connections & Access', href: '/connections' },
+    { label: 'Supported Databases', href: '/#connections' },
+    { label: 'Share & Export', href: '/#share' },
+    { label: 'Suggested Questions', href: '/#suggested-questions' },
+    { label: 'Usage & Limits', href: '/#usage' },
+    { label: 'FAQ', href: '/#faq' },
     { label: 'LLM Summary (llms.txt)', href: '/llms.txt' },
   ],
 } as const;
