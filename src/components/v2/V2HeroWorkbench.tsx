@@ -100,7 +100,7 @@ export default function V2HeroWorkbench() {
                 aria-selected={isActive}
                 aria-controls={`hero-wb-panel-${mode.id}`}
                 onClick={() => handleSelectMode(mode.id)}
-                className={`relative flex min-h-[46px] items-center justify-center gap-1.5 px-2.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer border-r border-wb-line ${
+                className={`relative flex min-h-[46px] items-center justify-center gap-1.5 px-2.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer border-r border-b border-wb-line sm:border-b-0 ${
                   isActive
                     ? 'bg-wb-accent-soft/85 text-wb-accent'
                     : 'bg-wb-surface text-wb-ink-2 hover:bg-wb-subtle/60 hover:text-wb-ink'
@@ -177,7 +177,7 @@ export default function V2HeroWorkbench() {
         </div>
 
         {/* All panels share grid-area 1/1; Ask sets the exact intrinsic height across every breakpoint */}
-        <div className="grid flex-1 p-5 sm:p-6">
+        <div className="grid min-w-0 flex-1 p-4 sm:p-6">
           {/* Invisible Ask height anchor so total stage height NEVER shifts across tab switches */}
           <div
             aria-hidden="true"
@@ -329,7 +329,7 @@ export default function V2HeroWorkbench() {
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-xl border border-wb-line bg-wb-subtle/45 p-3.5">
                   <p className="text-[11px] text-wb-ink-3">Monthly Revenue</p>
                   <div className="mt-1 flex items-baseline justify-between">
@@ -447,7 +447,7 @@ export default function V2HeroWorkbench() {
               className="col-start-1 row-start-1 wb-panel-enter flex h-full flex-col justify-between gap-4"
             >
               <div className="flex-1 flex flex-col justify-between rounded-xl border border-wb-line bg-wb-subtle/30 p-4 space-y-3">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-bold text-wb-warn">
                     <span className="wb-status-dot h-2 w-2 rounded-full bg-wb-warn" aria-hidden="true" />
                     Target crossed · Alert sent

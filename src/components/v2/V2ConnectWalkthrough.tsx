@@ -282,7 +282,7 @@ export default function V2ConnectWalkthrough() {
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-wb-ink-3">
                     Server URL
                   </p>
-                  <p className="mt-0.5 font-mono font-semibold text-wb-ink">
+                  <p className="mt-0.5 break-all font-mono font-semibold text-wb-ink">
                     {activeSource.server}
                   </p>
                 </div>
@@ -299,7 +299,7 @@ export default function V2ConnectWalkthrough() {
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-wb-ink-3">
                     Server
                   </p>
-                  <p className="mt-0.5 font-mono font-semibold text-wb-ink">
+                  <p className="mt-0.5 break-all font-mono font-semibold text-wb-ink">
                     {activeSource.server}
                   </p>
                 </div>
@@ -389,7 +389,7 @@ export default function V2ConnectWalkthrough() {
 
             <div className="grid gap-4 md:grid-cols-12">
               {/* Left: Table Checklist */}
-              <div className="md:col-span-5 space-y-1.5">
+              <div className="min-w-0 md:col-span-5 space-y-1.5">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-wb-ink-3">
                   Included tables
                 </p>
@@ -428,7 +428,7 @@ export default function V2ConnectWalkthrough() {
               </div>
 
               {/* Right: Columns + Detected Relations */}
-              <div className="md:col-span-7 rounded-xl border border-wb-line bg-wb-subtle/25 p-4 space-y-3">
+              <div className="min-w-0 md:col-span-7 rounded-xl border border-wb-line bg-wb-subtle/25 p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-bold text-wb-ink">
                     {activeTable.name}

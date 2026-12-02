@@ -121,7 +121,7 @@ export default function V2DashboardShowcase() {
           <button
             type="button"
             onClick={handleRefresh}
-            className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-wb-line-strong bg-wb-surface px-3 py-1 font-semibold text-wb-ink transition-colors hover:bg-wb-subtle cursor-pointer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-wb-line-strong bg-wb-surface px-3 py-1.5 font-semibold text-wb-ink transition-colors hover:bg-wb-subtle cursor-pointer"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 text-wb-accent ${refreshing ? 'animate-spin' : ''}`}
@@ -135,7 +135,7 @@ export default function V2DashboardShowcase() {
 
       {/* Main Split Workspace */}
       <div className="grid lg:grid-cols-12">
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <div key={`tiles-${refreshSeq}`} className="wb-panel-enter p-5 sm:p-6 space-y-5">
             {kpisAtTop && kpiBlock}
 
@@ -152,7 +152,7 @@ export default function V2DashboardShowcase() {
                     type="button"
                     aria-pressed={chartView === 'bar'}
                     onClick={() => setChartView('bar')}
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
                       chartView === 'bar'
                         ? 'bg-wb-surface text-wb-ink shadow-2xs'
                         : 'text-wb-ink-2 hover:text-wb-ink'
@@ -165,7 +165,7 @@ export default function V2DashboardShowcase() {
                     type="button"
                     aria-pressed={chartView === 'line'}
                     onClick={() => setChartView('line')}
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
                       chartView === 'line'
                         ? 'bg-wb-surface text-wb-ink shadow-2xs'
                         : 'text-wb-ink-2 hover:text-wb-ink'
@@ -178,7 +178,7 @@ export default function V2DashboardShowcase() {
                     type="button"
                     aria-pressed={chartView === 'table'}
                     onClick={() => setChartView('table')}
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
                       chartView === 'table'
                         ? 'bg-wb-surface text-wb-ink shadow-2xs'
                         : 'text-wb-ink-2 hover:text-wb-ink'
@@ -193,7 +193,7 @@ export default function V2DashboardShowcase() {
               {chartView === 'bar' && (
                 <div key={`bar-${refreshSeq}`} className="wb-panel-enter pt-1">
                   <div
-                    className="grid grid-cols-6 items-end gap-4 h-36 px-2 pt-2"
+                    className="grid grid-cols-6 items-end gap-2 sm:gap-4 h-36 px-1 sm:px-2 pt-2"
                     aria-label="6-month sales bar chart"
                   >
                     {DASH_BARS.map((m, idx) => {
@@ -315,7 +315,7 @@ export default function V2DashboardShowcase() {
         {/* Right: Lean Dashboard Assistant */}
         <aside
           aria-label="Dashboard Assistant"
-          className="lg:col-span-4 border-t border-wb-line bg-wb-subtle/35 p-5 space-y-4 lg:border-t-0 lg:border-l"
+          className="min-w-0 lg:col-span-4 border-t border-wb-line bg-wb-subtle/35 p-5 space-y-4 lg:border-t-0 lg:border-l"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-wb-ink">Dashboard Assistant</span>

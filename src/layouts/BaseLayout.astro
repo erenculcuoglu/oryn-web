@@ -82,14 +82,14 @@ function isActive(href: string, pathname: string): boolean {
       <div class="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
         <a
           href={withBase('/')}
-          class="inline-flex min-h-11 items-center no-underline"
+          class="inline-flex min-h-11 shrink-0 items-center no-underline"
           aria-label={`${SITE.name} home`}
         >
-          <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" />
+          <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" class="h-8 w-auto sm:h-10" />
         </a>
 
         <!-- Right-aligned Navigation & Actions -->
-        <div class="flex items-center gap-3 md:gap-4">
+        <div class="flex items-center gap-2 sm:gap-3 md:gap-4">
           {PRIMARY_NAV.length > 0 && (
             <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
               {PRIMARY_NAV.map((item) => {
@@ -108,12 +108,12 @@ function isActive(href: string, pathname: string): boolean {
             </nav>
           )}
 
-          <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-2">
             <a
               href={SITE.appUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="wb-btn-primary inline-flex min-h-[40px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold no-underline"
+              class="wb-btn-primary inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold no-underline sm:px-4 sm:text-sm"
             >
               Start free trial
             </a>
@@ -259,6 +259,16 @@ function isActive(href: string, pathname: string): boolean {
           link.addEventListener('click', () => {
             mobileMenu.open = false;
           });
+        });
+        document.addEventListener('click', (event) => {
+          if (mobileMenu.open && event.target instanceof Node && !mobileMenu.contains(event.target)) {
+            mobileMenu.open = false;
+          }
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && mobileMenu.open) {
+            mobileMenu.open = false;
+          }
         });
       }
     </script>

@@ -32,14 +32,14 @@ export default function V2SuggestedQuestionsPreview() {
 
   const panelClass = (id: FollowUpView) =>
     view === id
-      ? 'col-start-1 row-start-1 wb-panel-enter space-y-4'
-      : 'col-start-1 row-start-1 invisible pointer-events-none select-none space-y-4';
+      ? 'col-start-1 row-start-1 min-w-0 wb-panel-enter space-y-4'
+      : 'col-start-1 row-start-1 min-w-0 invisible pointer-events-none select-none space-y-4';
 
   return (
     <div className="wb-card overflow-hidden rounded-2xl">
       <div className="grid divide-y divide-wb-line lg:grid-cols-12 lg:divide-x lg:divide-y-0">
         {/* Left: Live Answer Area (zero-CLS CSS grid stack) */}
-        <div className="lg:col-span-7 p-5 sm:p-7">
+        <div className="min-w-0 lg:col-span-7 p-5 sm:p-7">
           <div className="grid">
             {/* VIEW 1: Initial Grouped Answer (from live screenshot) */}
             <div aria-hidden={view !== 'summary'} className={panelClass('summary')}>
@@ -60,7 +60,7 @@ export default function V2SuggestedQuestionsPreview() {
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-                <table className="w-full border-collapse text-xs">
+                <table className="w-full min-w-[360px] border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                       <th className="px-3.5 py-2 text-left">Product</th>
@@ -101,7 +101,7 @@ export default function V2SuggestedQuestionsPreview() {
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-                <table className="w-full border-collapse text-xs">
+                <table className="w-full min-w-[360px] border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                       <th className="px-3.5 py-2 text-left">SKU</th>
@@ -167,17 +167,20 @@ export default function V2SuggestedQuestionsPreview() {
 
                 <div className="space-y-2">
                   {DASHBOARD_BARS.map((bar) => (
-                    <div key={bar.label} className="grid grid-cols-12 items-center gap-2 text-xs">
-                      <span className="col-span-5 truncate font-medium text-wb-ink-2">
+                    <div
+                      key={bar.label}
+                      className="grid grid-cols-[minmax(0,1fr)_5rem_3.25rem] items-center gap-2 text-xs sm:grid-cols-12"
+                    >
+                      <span className="truncate font-medium text-wb-ink-2 sm:col-span-5">
                         {bar.label}
                       </span>
-                      <div className="col-span-5 h-2 rounded-full bg-wb-subtle overflow-hidden">
+                      <div className="h-2 rounded-full bg-wb-subtle overflow-hidden sm:col-span-5">
                         <div
                           className="wb-bar-grow h-full rounded-full bg-wb-accent"
                           style={{ width: `${bar.pct}%` }}
                         />
                       </div>
-                      <span className="col-span-2 text-right font-mono font-semibold text-wb-ink tabular-nums">
+                      <span className="text-right font-mono font-semibold text-wb-ink tabular-nums whitespace-nowrap sm:col-span-2">
                         {bar.value}
                       </span>
                     </div>
@@ -189,7 +192,7 @@ export default function V2SuggestedQuestionsPreview() {
         </div>
 
         {/* Right: Suggested Questions Interactive Strip */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-5 bg-wb-subtle/35 p-5 sm:p-7">
+        <div className="min-w-0 lg:col-span-5 flex flex-col justify-between gap-5 bg-wb-subtle/35 p-5 sm:p-7">
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-wb-ink">

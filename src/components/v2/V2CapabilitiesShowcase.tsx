@@ -167,16 +167,16 @@ export default function V2CapabilitiesShowcase() {
 
   const panelClass = (id: CapabilityId) =>
     activeId === id
-      ? 'col-start-1 row-start-1 wb-panel-enter space-y-5'
-      : 'col-start-1 row-start-1 invisible pointer-events-none select-none space-y-5';
+      ? 'col-start-1 row-start-1 min-w-0 wb-panel-enter space-y-5'
+      : 'col-start-1 row-start-1 min-w-0 invisible pointer-events-none select-none space-y-5';
 
   return (
     <div className="wb-card overflow-hidden rounded-2xl">
-      {/* 5 Capability Tabs */}
+      {/* 5 Capability Tabs (single-row swipe strip on mobile, 5 equal columns on md+) */}
       <div
         role="tablist"
         aria-label="How Oryn answers different business questions"
-        className="flex flex-wrap border-b border-wb-line bg-wb-subtle/60"
+        className="flex overflow-x-auto wb-no-scrollbar border-b border-wb-line bg-wb-subtle/60 md:grid md:grid-cols-5"
       >
         {TABS.map((tab) => {
           const Icon = tab.icon;
@@ -188,7 +188,7 @@ export default function V2CapabilitiesShowcase() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(tab.id)}
-              className={`relative flex flex-1 min-w-[140px] min-h-[48px] items-center justify-center gap-2 px-3.5 py-3 text-xs font-semibold transition-colors cursor-pointer border-b border-wb-line sm:border-b-0 sm:border-r last:border-0 ${
+              className={`relative flex shrink-0 min-h-[48px] items-center justify-center gap-2 whitespace-nowrap px-4 py-3 text-xs font-semibold transition-colors cursor-pointer border-r border-wb-line last:border-r-0 ${
                 isActive
                   ? 'bg-wb-surface text-wb-accent'
                   : 'text-wb-ink-2 hover:bg-wb-surface/60 hover:text-wb-ink'
@@ -234,7 +234,7 @@ export default function V2CapabilitiesShowcase() {
 
           <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
             {/* Dual-Line SVG Chart */}
-            <div className="lg:col-span-6 rounded-xl border border-wb-line bg-wb-subtle/20 p-4">
+            <div className="min-w-0 lg:col-span-6 rounded-xl border border-wb-line bg-wb-subtle/20 p-4">
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-bold text-wb-ink">Monthly sales: 2024 vs. 2025</span>
                 <div className="flex items-center gap-3 text-[11px] text-wb-ink-3">
@@ -323,8 +323,8 @@ export default function V2CapabilitiesShowcase() {
             </div>
 
             {/* Side-by-side Variance Table */}
-            <div className="lg:col-span-6 overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-              <table className="w-full border-collapse text-xs">
+            <div className="min-w-0 lg:col-span-6 overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
+              <table className="w-full min-w-[340px] border-collapse text-xs">
                 <thead>
                   <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                     <th className="px-3 py-2 text-left">Month</th>
@@ -377,7 +377,7 @@ export default function V2CapabilitiesShowcase() {
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-            <table className="w-full border-collapse text-xs">
+            <table className="w-full min-w-[460px] border-collapse text-xs">
               <thead>
                 <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                   <th className="px-4 py-2.5 text-left">Customer</th>
@@ -432,7 +432,7 @@ export default function V2CapabilitiesShowcase() {
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-            <table className="w-full border-collapse text-xs">
+            <table className="w-full min-w-[460px] border-collapse text-xs">
               <thead>
                 <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                   <th className="px-4 py-2.5 text-left">SKU</th>
@@ -494,7 +494,7 @@ export default function V2CapabilitiesShowcase() {
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-            <table className="w-full border-collapse text-xs">
+            <table className="w-full min-w-[460px] border-collapse text-xs">
               <thead>
                 <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                   <th className="px-4 py-2.5 text-left">Category</th>
@@ -566,7 +566,7 @@ export default function V2CapabilitiesShowcase() {
           </p>
 
           <div className="overflow-x-auto rounded-xl border border-wb-line bg-wb-surface">
-            <table className="w-full border-collapse text-xs">
+            <table className="w-full min-w-[460px] border-collapse text-xs">
               <thead>
                 <tr className="border-b border-wb-line bg-wb-subtle/50 text-[11px] font-semibold text-wb-ink-3">
                   <th className="px-4 py-2.5 text-left">Product</th>

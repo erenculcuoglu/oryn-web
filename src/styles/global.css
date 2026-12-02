@@ -41,21 +41,6 @@
   --color-wb-danger: #b91c1c;
   --color-wb-danger-soft: #fef2f2;
   --color-wb-danger-line: #fecaca;
-
-  /* Aliases for shared UI components (ScreenshotSlot, FaqAccordion, tables) */
-  --color-canvas: var(--color-wb-canvas);
-  --color-surface: var(--color-wb-surface);
-  --color-surface-muted: var(--color-wb-subtle);
-  --color-ink: var(--color-wb-ink);
-  --color-ink-secondary: var(--color-wb-ink-2);
-  --color-ink-muted: var(--color-wb-ink-3);
-  --color-line: var(--color-wb-line);
-  --color-line-strong: var(--color-wb-line-strong);
-  --color-brand: var(--color-wb-accent);
-  --color-brand-hover: var(--color-wb-accent-hover);
-  --color-trace: var(--color-wb-data);
-  --color-trace-soft: var(--color-wb-data-soft);
-  --color-trace-line: var(--color-wb-data-line);
 }
 
 :root {
@@ -65,7 +50,7 @@
   --wb-card-shadow: 0 1px 2px rgba(17, 27, 49, 0.04), 0 12px 32px -20px rgba(17, 27, 49, 0.14);
 }
 
-/* Dark Navy Blue Scope (Header, Hero, Page Banners, Bottom CTA, Footer) */
+/* Dark Navy Blue Scope (Header, Hero, Bottom CTA, Footer) */
 .wb-dark {
   color-scheme: dark;
   --color-wb-canvas: #080c17;
@@ -140,6 +125,7 @@ html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -150,6 +136,7 @@ body {
   background-color: var(--color-wb-canvas);
   color: var(--color-wb-ink);
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 h1,
@@ -165,16 +152,12 @@ h4 {
   font-variant-numeric: tabular-nums;
 }
 
-.visually-hidden {
-  position: absolute;
-  clip-path: inset(50%);
-  overflow: hidden;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  border: 0;
-  white-space: nowrap;
+.wb-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.wb-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
@@ -199,20 +182,17 @@ h4 {
 }
 
 /* Primary & Secondary Buttons (auto-adapt across light & .wb-dark) */
-.wb-btn-primary,
-.wb-btn-accent {
+.wb-btn-primary {
   background-color: var(--color-wb-accent);
   color: var(--wb-on-accent);
   transition: background-color 160ms ease, transform 160ms var(--wb-ease), box-shadow 160ms ease;
 }
-.wb-btn-primary:hover,
-.wb-btn-accent:hover {
+.wb-btn-primary:hover {
   background-color: var(--color-wb-accent-hover);
   transform: translateY(-1px);
   box-shadow: 0 8px 20px -8px rgba(37, 79, 197, 0.42);
 }
-.wb-btn-primary:active,
-.wb-btn-accent:active {
+.wb-btn-primary:active {
   transform: translateY(0);
 }
 
@@ -237,13 +217,6 @@ h4 {
   border-color: var(--color-wb-line-strong);
 }
 
-.wb-sample-badge,
-.sample-label {
-  border: 1px solid var(--color-wb-line-strong);
-  background-color: var(--color-wb-subtle);
-  color: var(--color-wb-ink-2);
-}
-
 /* Sticky Dark Navy Header */
 .wb-header {
   position: sticky;
@@ -266,6 +239,7 @@ h4 {
   font-weight: 500;
   color: var(--color-wb-ink-2);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 150ms ease, background-color 150ms ease;
 }
 
@@ -278,134 +252,6 @@ h4 {
   color: var(--color-wb-ink);
   font-weight: 600;
   background-color: var(--color-wb-subtle);
-}
-
-.wb-nav-link[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0.875rem;
-  inset-block-end: 0.25rem;
-  block-size: 2px;
-  border-radius: 999px;
-  background-color: var(--color-wb-accent);
-}
-
-/* =========================================================
-   Responsive Data Tables
-   ========================================================= */
-.table-wrapper {
-  overflow: auto;
-  max-inline-size: 100%;
-  container-type: inline-size;
-  border: 1px solid var(--color-wb-line);
-  border-radius: 0.75rem;
-  background: var(--color-wb-surface);
-}
-
-.oryn-table {
-  inline-size: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  text-align: start;
-  font-size: 0.875rem;
-}
-
-.oryn-table thead {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
-  background: var(--color-wb-subtle);
-}
-
-.oryn-table thead th {
-  padding: 0.75rem 0.875rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-wb-ink-3);
-  border-block-end: 1px solid var(--color-wb-line);
-  white-space: nowrap;
-}
-
-.oryn-table tbody th,
-.oryn-table tbody td {
-  padding: 0.75rem 0.875rem;
-  border-block-end: 1px solid var(--color-wb-line);
-  vertical-align: middle;
-}
-
-.oryn-table tbody tr:last-child th,
-.oryn-table tbody tr:last-child td {
-  border-block-end: 0;
-}
-
-.oryn-table tbody th {
-  position: sticky;
-  inset-inline-start: 0;
-  z-index: 1;
-  background: var(--color-wb-surface);
-  font-weight: 600;
-  color: var(--color-wb-ink);
-}
-
-@container (width < 520px) {
-  .oryn-table.is-stackable,
-  .oryn-table.is-stackable thead,
-  .oryn-table.is-stackable tbody,
-  .oryn-table.is-stackable tr,
-  .oryn-table.is-stackable th,
-  .oryn-table.is-stackable td {
-    display: block;
-  }
-
-  .oryn-table.is-stackable thead {
-    display: none;
-  }
-
-  .oryn-table.is-stackable tbody tr {
-    margin: 0.625rem;
-    border: 1px solid var(--color-wb-line);
-    border-radius: 0.625rem;
-    overflow: hidden;
-  }
-
-  .oryn-table.is-stackable tbody th {
-    position: sticky;
-    inset-block-start: 0;
-    inset-inline-start: auto;
-    z-index: 2;
-    background: var(--color-wb-subtle);
-    border-block-end: 1px solid var(--color-wb-line);
-  }
-
-  .oryn-table.is-stackable tbody td {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    text-align: end;
-  }
-
-  .oryn-table.is-stackable tbody td::before {
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--color-wb-ink-3);
-    text-align: start;
-  }
-
-  .oryn-table.is-stackable tbody td:nth-child(2)::before {
-    content: var(--label-2, "") ": ";
-  }
-  .oryn-table.is-stackable tbody td:nth-child(3)::before {
-    content: var(--label-3, "") ": ";
-  }
-  .oryn-table.is-stackable tbody td:nth-child(4)::before {
-    content: var(--label-4, "") ": ";
-  }
-  .oryn-table.is-stackable tbody td:nth-child(5)::before {
-    content: var(--label-5, "") ": ";
-  }
 }
 
 /* Native Details Disclosures (FAQ Accordions) */
@@ -442,9 +288,9 @@ h4 {
 }
 
 /* =========================================================
-   Purposeful Workbench Motion System (modern-web-guidance: motion)
-   Static final states by default; spatial/persistent animations opt in
-   under @media (prefers-reduced-motion: no-preference).
+   Purposeful Workbench Motion System
+   Static final states by default; spatial/persistent animations
+   opt in under @media (prefers-reduced-motion: no-preference).
    ========================================================= */
 
 @keyframes wb-panel-enter {
@@ -491,51 +337,6 @@ h4 {
   }
   to {
     transform: scaleX(1);
-  }
-}
-
-@keyframes wb-flow-dash {
-  from {
-    stroke-dashoffset: 24;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes wb-packet-slide {
-  0% {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-}
-
-@keyframes wb-packet-block {
-  0% {
-    opacity: 0;
-    transform: translateX(-16px);
-  }
-  35% {
-    opacity: 1;
-    transform: translateX(-2px);
-  }
-  55% {
-    opacity: 1;
-    transform: translateX(-4px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-2px);
   }
 }
 
@@ -627,49 +428,10 @@ h4 {
   animation-play-state: paused;
 }
 
-.wb-flow-line {
-  stroke-dasharray: 4 4;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: wb-flow-dash 1.4s linear infinite;
-  }
-}
-
-.wb-packet-slide {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: wb-packet-slide 2.2s var(--wb-ease) infinite;
-  }
-}
-
-.wb-packet-block {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: wb-packet-block 2.2s var(--wb-ease) infinite;
-  }
-}
-
 .wb-status-dot {
   @media (prefers-reduced-motion: no-preference) {
     animation: wb-subtle-pulse 2.4s ease-in-out infinite;
   }
-}
-
-.wb-motion-paused,
-.wb-motion-paused * {
-  animation-play-state: paused !important;
-}
-
-/* Smooth CSS accordion / collapsible reveal */
-.wb-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  @media (prefers-reduced-motion: no-preference) {
-    transition: grid-template-rows 260ms var(--wb-ease);
-  }
-}
-.wb-collapse[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.wb-collapse > div {
-  overflow: hidden;
 }
 
 /* Crisp, fast scroll-triggered reveal */

@@ -114,7 +114,7 @@ export default function V2UsagePreview() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setPeriod(key)}
-                className={`rounded-md px-3 py-1 font-semibold capitalize transition-colors cursor-pointer ${
+                className={`min-h-[36px] rounded-md px-3 py-1.5 font-semibold capitalize transition-colors cursor-pointer ${
                   active
                     ? 'bg-wb-accent text-white'
                     : 'text-wb-ink-2 hover:text-wb-ink'
@@ -131,7 +131,7 @@ export default function V2UsagePreview() {
       <div key={period} className="wb-panel-enter p-5 sm:p-6 space-y-6">
         <div className="grid gap-4 lg:grid-cols-12">
           {/* Questions + Tokens Cards (exact live Oryn Usage layout) */}
-          <div className="lg:col-span-7 grid gap-3 sm:grid-cols-2">
+          <div className="min-w-0 lg:col-span-7 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-wb-line bg-wb-surface p-4 flex flex-col justify-between">
               <p className="text-xs font-semibold text-wb-ink-3">Questions</p>
               <p className="mt-2 font-mono text-3xl font-bold text-wb-ink tabular-nums">
@@ -165,7 +165,7 @@ export default function V2UsagePreview() {
           </div>
 
           {/* Over Time Mini Bar Visual */}
-          <div className="lg:col-span-5 rounded-xl border border-wb-line bg-wb-subtle/25 p-4 flex flex-col justify-between">
+          <div className="min-w-0 lg:col-span-5 rounded-xl border border-wb-line bg-wb-subtle/25 p-4 flex flex-col justify-between">
             <p className="text-xs font-semibold text-wb-ink-3">Over time</p>
             <div
               className="mt-3 flex items-end gap-3 h-20 px-1"
@@ -186,7 +186,7 @@ export default function V2UsagePreview() {
 
         {/* Questions Log (exact mirror of live Oryn Questions table) */}
         <div className="overflow-x-auto rounded-xl border border-wb-line">
-          <table className="w-full border-collapse bg-wb-surface text-left text-xs">
+          <table className="w-full min-w-[460px] border-collapse bg-wb-surface text-left text-xs">
             <thead>
               <tr className="border-b border-wb-line bg-wb-subtle/60 text-[11px] text-wb-ink-3">
                 <th scope="col" className="px-4 py-2.5 font-semibold">Assistant</th>

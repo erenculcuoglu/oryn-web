@@ -1,7 +1,5 @@
 import type { APIRoute } from 'astro';
 import { SITE } from '@/data/site';
-import { VERIFIED_CONNECTIONS } from '@/data/connections';
-import { USE_CASES } from '@/data/use-cases';
 
 export const prerender = true;
 
@@ -11,23 +9,23 @@ export const GET: APIRoute = () => {
 > ${SITE.description}
 
 ## Start Free Trial
-- App: ${SITE.appUrl} (self-serve workspace with built-in sample data and BYOK support)
+- App: ${SITE.appUrl} (self-serve workspace with built-in demo data and BYOK support)
 
 ## Core Capabilities
-- **Ask & Verify**: Ask natural-language questions against live MySQL, SQL Server, or MCP data, trace drivers with context-preserving follow-ups, and inspect exact SQL query steps and metric formulas.
-- **Live Dashboards (Tiles, Data & Dashboard Assistant)**: Pin chat answers with re-runnable Query on a source -> Query on the results -> Python steps, 17 rolling {start}/{end} presets, 15 view types, dashboard PDF/Excel exports, and an in-dashboard right-side Assistant to edit layouts, add new charts in place, or ask what stands out on the dashboard.
-- **Schedules & Alerts**: Send daily, weekly, or monthly refreshed PDF email reports (with owner failure notifications) and create conditional threshold alerts directly from chat.
-- **Reusable Definitions & Scoped Assistants**: Central Metrics, Glossary, Relations, Lists, and Notes paired with assistants scoped to explicit table allowlists.
-- **Privacy, BYOK & Budgets**: Per-assistant "The model reads the data" setting including Never mode ("Only the schema and the row counts. Tables and charts are produced; no commentary is written. Most closed."), Bring Your Own Key (OpenRouter, Anthropic, OpenAI), cache-excluded token budgets with 80% warnings, and Usage logs.
+- **Ask & Analyze**: Ask natural-language questions against live MySQL, SQL Server, or MCP data. Oryn automatically picks the clearest format — comparison charts, ranked tables, inline bar tables, cross-tab pivots, or forecasts with recommendations — using your shared metric definitions.
+- **Live Dashboards**: Save any chat answer to a live refreshable dashboard with 15 view types, rolling period presets, PDF/Excel exports, and an in-dashboard Assistant to edit layouts or add charts.
+- **Schedules & Alerts**: Send daily, weekly, or monthly refreshed PDF email reports (with owner failure notifications) and set quiet conditional alerts directly from chat.
+- **Privacy & Control**: Per-assistant Never privacy mode (schema and row counts only — zero row values sent to the AI model), read-only database connections, explicit table allowlists, and Bring Your Own Key (OpenRouter, Anthropic, OpenAI).
+- **3-Step Database Setup**: Pick MySQL, SQL Server, or an MCP server, click Test connection, and Oryn scans tables, columns, and relations automatically.
+- **Share, Suggested Questions & Usage**: Copy answers, download Excel/PDF, email colleagues with PDF attached, explore suggested follow-up questions after every answer, and track every question and cache-excluded token in Usage.
 
-## Verified Connections
-${VERIFIED_CONNECTIONS.map((c) => `- **${c.name}** (${c.category}): ${c.summary}`).join('\n')}
-
-## Primary Workflows
-${USE_CASES.map((u) => `- **${u.team}**: "${u.question}" — ${u.shortBenefit}`).join('\n')}
+## Verified Active Connections
+- **MySQL**: Read-only direct SQL connection with automatic table, column, and relation scanning.
+- **SQL Server**: Read-only direct connection for ERP, finance, and business databases — no ETL copy.
+- **MCP Servers**: Remote Model Context Protocol servers scoped per assistant.
 
 ## Pages
-- [Home](${SITE.url}/): Interactive workbench overview, 5 AI-selected answer formats (comparison charts, ranked tables, inline bar tables, pivots, forecasts & recommendations), live dashboards, scheduled emails & alerts, Never privacy mode, 3-step database setup, instant share & export, usage transparency, and FAQ.
+- [Home](${SITE.url}/): Complete interactive workbench overview, 5 AI-selected answer formats, live dashboards, schedules & alerts, Never privacy mode, 3-step database setup, share & export, suggested questions, usage transparency, and FAQ.
 - [Full Machine-Readable Reference](${SITE.url}/llms-full.txt)
 `;
 

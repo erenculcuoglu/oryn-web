@@ -46,35 +46,20 @@ export function softwareApplicationSchema(): JsonLdNode {
     operatingSystem: 'Web',
     url: SITE.appUrl,
     description:
-      'Governed analytics workbench for MySQL, SQL Server, and MCP. Ask live databases in natural language using your own metric definitions, pin answers to refreshable dashboards, schedule PDF email reports, set conditional alerts, and protect row data with Never privacy mode and BYOK.',
+      'Natural-language analytics workbench for MySQL, SQL Server, and MCP. Ask live databases using your own metric definitions, get the right chart, table, pivot, or forecast automatically, save answers to live dashboards, schedule PDF reports and alerts, share results instantly, and protect row data with Never privacy mode and BYOK.',
     featureList: [
-      'Natural-language querying with follow-up trace and inspectable SQL steps',
-      'Live dashboards with Tiles & Data tabs, in-dashboard Assistant for editing layouts & adding charts by chat, 15 visualization views, and PDF/Excel exports',
-      'Re-runnable Query on a source -> Query on the results -> Python steps with 17 rolling period presets',
-      'Scheduled dashboard email reports and chat-created conditional alerts',
-      'Reusable Metrics, Glossary, Relations, Lists, and Notes across scoped assistants',
-      'Per-assistant Never privacy mode (schema and row counts only), BYOK (OpenRouter, Anthropic, OpenAI), and token budgets',
-      'Read-only database connections for MySQL, SQL Server, and MCP with explicit table allowlists',
+      'Natural-language querying that automatically chooses comparison charts, ranked tables, inline bar tables, pivots, or forecasts with recommendations',
+      'Live refreshable dashboards with 15 visualization views, rolling date presets, PDF/Excel exports, and an in-dashboard Assistant',
+      'Scheduled dashboard PDF emails and chat-created conditional threshold alerts',
+      'Per-assistant Never privacy mode (schema and row counts only), read-only connections, and explicit table allowlists',
+      '3-step read-only setup for MySQL, SQL Server, and MCP servers with automatic table, column, and relation scanning',
+      'Instant answer sharing: copy, Excel/PDF download, or direct email to colleagues with PDF attached',
+      'Suggested follow-up questions tailored to each answer and transparent Usage tracking with cache-excluded token limits and BYOK',
     ],
     audience: {
       '@type': 'BusinessAudience',
-      audienceType: 'Solo Operators, E-commerce Founders, Sales, Finance, Operations, and Data Leads',
+      audienceType: 'Solo Founders, E-commerce Operators, Sales, Finance, Operations, and Data Leads',
     },
-  };
-}
-
-export function breadcrumbSchema(
-  items: ReadonlyArray<{ name: string; path: string }>
-): JsonLdNode {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: item.name,
-      item: canonicalUrl(item.path),
-    })),
   };
 }
 

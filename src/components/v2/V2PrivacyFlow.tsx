@@ -34,7 +34,7 @@ export default function V2PrivacyFlow() {
               role="tab"
               aria-selected={isNever}
               onClick={() => setMode('never')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-2 font-semibold transition-colors cursor-pointer ${
                 isNever
                   ? 'bg-wb-accent text-white'
                   : 'text-wb-ink-2 hover:text-wb-ink'
@@ -48,7 +48,7 @@ export default function V2PrivacyFlow() {
               role="tab"
               aria-selected={!isNever}
               onClick={() => setMode('when-needed')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-2 font-semibold transition-colors cursor-pointer ${
                 !isNever
                   ? 'bg-wb-ink text-white'
                   : 'text-wb-ink-2 hover:text-wb-ink'

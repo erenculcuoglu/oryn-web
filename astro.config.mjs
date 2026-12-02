@@ -18,7 +18,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/api/') && !page.includes('/v2'),
+      filter: (page) => !page.includes('/api/') && !page.includes('/404'),
     }),
   ],
   vite: {

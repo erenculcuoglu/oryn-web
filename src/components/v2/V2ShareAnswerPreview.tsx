@@ -32,7 +32,7 @@ export default function V2ShareAnswerPreview() {
     <div className="wb-card overflow-hidden rounded-2xl p-5 sm:p-6">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
         {/* Left: Clean Oryn Answer Card + Bottom Action Icons (Copy, Download, Email) */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="min-w-0 lg:col-span-7 space-y-4">
           <div className="space-y-1.5">
             <p className="text-sm leading-relaxed text-wb-ink-2">
               Here are the top overdue customer balances.{' '}
@@ -74,12 +74,12 @@ export default function V2ShareAnswerPreview() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-wb-line pt-3 text-xs">
             <span className="text-wb-ink-3">Top overdue accounts · 15 rows</span>
 
-            <div className="flex items-center gap-1.5" role="group" aria-label="Share this answer">
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Share this answer">
               <button
                 type="button"
                 aria-pressed={action === 'copied'}
                 onClick={handleCopy}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors cursor-pointer ${
                   action === 'copied'
                     ? 'border-wb-ok-line bg-wb-ok-soft text-wb-ok'
                     : 'border-wb-line-strong bg-wb-surface text-wb-ink-2 hover:bg-wb-subtle hover:text-wb-ink'
@@ -97,7 +97,7 @@ export default function V2ShareAnswerPreview() {
                 type="button"
                 aria-pressed={action === 'download'}
                 onClick={handleDownload}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors cursor-pointer ${
                   action === 'download'
                     ? 'border-wb-accent-line bg-wb-accent-soft text-wb-accent'
                     : 'border-wb-line-strong bg-wb-surface text-wb-ink-2 hover:bg-wb-subtle hover:text-wb-ink'
@@ -111,7 +111,7 @@ export default function V2ShareAnswerPreview() {
                 type="button"
                 aria-pressed={action === 'email'}
                 onClick={handleEmailTab}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors cursor-pointer ${
                   action === 'email'
                     ? 'border-wb-accent bg-wb-accent text-white'
                     : 'border-wb-line-strong bg-wb-surface text-wb-ink-2 hover:bg-wb-subtle hover:text-wb-ink'
@@ -125,11 +125,11 @@ export default function V2ShareAnswerPreview() {
         </div>
 
         {/* Right: Live Popover Preview matching Oryn's "Send this answer by e-mail" */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           {action === 'email' && (
             <div
               key={sent ? 'sent' : 'compose'}
-              className="wb-panel-enter rounded-xl border border-wb-line-strong bg-wb-surface p-5 shadow-md space-y-4"
+              className="wb-panel-enter flex min-h-[14.5rem] flex-col justify-between rounded-xl border border-wb-line-strong bg-wb-surface p-5 shadow-md space-y-4"
             >
               <div className="space-y-1">
                 <p className="text-sm font-bold text-wb-ink">Send this answer by e-mail</p>
@@ -178,7 +178,7 @@ export default function V2ShareAnswerPreview() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <span className="inline-flex items-center gap-1 text-[11px] text-wb-ink-3">
                       <FileText className="h-3.5 w-3.5 text-wb-accent" aria-hidden="true" />
                       PDF attached automatically
@@ -186,7 +186,7 @@ export default function V2ShareAnswerPreview() {
                     <button
                       type="button"
                       onClick={() => setSent(true)}
-                      className="wb-btn-primary inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-semibold cursor-pointer"
+                      className="wb-btn-primary inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-semibold cursor-pointer"
                     >
                       <Send className="h-3 w-3" aria-hidden="true" />
                       Send
@@ -200,7 +200,7 @@ export default function V2ShareAnswerPreview() {
           {action === 'download' && (
             <div
               key="download"
-              className="wb-panel-enter rounded-xl border border-wb-line-strong bg-wb-surface p-5 shadow-md space-y-3.5 text-xs"
+              className="wb-panel-enter flex min-h-[14.5rem] flex-col justify-center rounded-xl border border-wb-line-strong bg-wb-surface p-5 shadow-md space-y-3.5 text-xs"
             >
               <p className="text-sm font-bold text-wb-ink">Download straight to your desktop</p>
               <p className="text-wb-ink-2">
@@ -222,7 +222,7 @@ export default function V2ShareAnswerPreview() {
           {action === 'copied' && (
             <div
               key="copied"
-              className="wb-panel-enter rounded-xl border border-wb-ok-line bg-wb-ok-soft/50 p-5 space-y-2 text-xs"
+              className="wb-panel-enter flex min-h-[14.5rem] flex-col justify-center rounded-xl border border-wb-ok-line bg-wb-ok-soft/50 p-5 space-y-2 text-xs"
             >
               <p className="inline-flex items-center gap-1.5 text-sm font-bold text-wb-ok">
                 <Check className="h-4 w-4" aria-hidden="true" />
