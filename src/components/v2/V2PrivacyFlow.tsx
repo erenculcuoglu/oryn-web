@@ -27,7 +27,7 @@ export default function V2PrivacyFlow() {
           <div
             role="tablist"
             aria-label="Choose privacy mode"
-            className="inline-flex rounded-lg border border-wb-line-strong bg-wb-surface p-0.5 text-xs"
+            className="inline-flex rounded-lg border border-wb-line-strong bg-wb-subtle/70 p-0.5 text-xs"
           >
             <button
               type="button"
@@ -36,7 +36,7 @@ export default function V2PrivacyFlow() {
               onClick={() => setMode('never')}
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-2 font-semibold transition-colors cursor-pointer ${
                 isNever
-                  ? 'bg-wb-accent text-white'
+                  ? 'bg-wb-cta text-white shadow-2xs'
                   : 'text-wb-ink-2 hover:text-wb-ink'
               }`}
             >
@@ -50,11 +50,11 @@ export default function V2PrivacyFlow() {
               onClick={() => setMode('when-needed')}
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-2 font-semibold transition-colors cursor-pointer ${
                 !isNever
-                  ? 'bg-wb-ink text-white'
+                  ? 'bg-wb-cta text-white shadow-2xs'
                   : 'text-wb-ink-2 hover:text-wb-ink'
               }`}
             >
-              When needed
+              When it needs to
             </button>
           </div>
         </div>

@@ -217,7 +217,7 @@ export default function V2HeroWorkbench() {
                 <button
                   type="button"
                   onClick={() => handleSelectMode('dashboard')}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-wb-accent-line bg-wb-surface px-2.5 py-1 text-[11px] font-semibold text-wb-accent transition-colors hover:bg-wb-accent hover:text-[var(--wb-on-accent)] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-wb-accent-line bg-wb-surface px-2.5 py-1 text-[11px] font-semibold text-wb-accent transition-colors hover:border-wb-cta hover:bg-wb-cta hover:text-white cursor-pointer"
                 >
                   <Pin className="h-3 w-3" aria-hidden="true" />
                   Pin to dashboard
@@ -246,8 +246,8 @@ export default function V2HeroWorkbench() {
                           width="32"
                           height={barHeight}
                           rx="6"
-                          fill={isFocus ? 'var(--color-wb-accent)' : 'var(--color-wb-line-strong)'}
-                          fillOpacity={isFocus ? 0.92 : 0.48}
+                          fill={isFocus ? 'var(--color-wb-accent)' : 'var(--wb-chart-muted)'}
+                          fillOpacity={isFocus ? 0.94 : 1}
                           className="wb-bar-rise"
                           style={{ animationDelay: `${idx * 65}ms` }}
                         />
@@ -316,7 +316,7 @@ export default function V2HeroWorkbench() {
                 <div className="flex items-center gap-2 text-[11px]">
                   <span className="inline-flex items-center gap-1 rounded-md border border-wb-ok-line bg-wb-ok-soft px-2 py-1 font-semibold text-wb-ok">
                     <RefreshCw className="h-3 w-3" aria-hidden="true" />
-                    Auto-refreshes
+                    Refresh on demand
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-md border border-wb-line bg-wb-subtle px-2 py-1 text-wb-ink-2">
                     <FileText className="h-3 w-3" aria-hidden="true" />

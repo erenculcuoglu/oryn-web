@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     <radialGradient id="sky" cx="0" cy="0" r="1" gradientTransform="translate(1040 128) rotate(155) scale(860 650)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#203E76"/>
-      <stop offset="1" stop-color="#080C17"/>
+      <stop stop-color="#1E3A78"/>
+      <stop offset="1" stop-color="#05070E"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#sky)"/>

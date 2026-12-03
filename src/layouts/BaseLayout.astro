@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import JsonLd from '@/components/seo/JsonLd.astro';
+import OrynLogo from '@/components/ui/OrynLogo.astro';
 import { FOOTER_NAV, PRIMARY_NAV, SITE } from '@/data/site';
 import { canonicalUrl, organizationSchema, websiteSchema, type JsonLdNode } from '@/lib/seo';
 import { withBase } from '@/lib/url';
@@ -38,7 +39,7 @@ function isActive(href: string, pathname: string): boolean {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,7 +49,25 @@ function isActive(href: string, pathname: string): boolean {
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <meta name="theme-color" content="#080C17" />
+    <meta name="theme-color" content="#FFFFFF" />
+
+    <!-- Synchronous pre-paint theme initialization (0 FOUC; strictly defaults to light) -->
+    <script is:inline>
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = localStorage.getItem('oryn-theme');
+          if (stored === 'dark' || stored === 'light') {
+            theme = stored;
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#05070E' : '#FFFFFF');
+        }
+      })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -78,14 +97,14 @@ function isActive(href: string, pathname: string): boolean {
   <body class="flex min-h-dvh flex-col bg-wb-canvas text-wb-ink">
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <header class="wb-header wb-dark">
-      <div class="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+    <header class="wb-header">
+      <div class="mx-auto flex max-w-[76rem] items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-8">
         <a
           href={withBase('/')}
           class="inline-flex min-h-11 shrink-0 items-center no-underline"
           aria-label={`${SITE.name} home`}
         >
-          <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" class="h-8 w-auto sm:h-10" />
+          <OrynLogo class="h-8 w-auto sm:h-10" />
         </a>
 
         <!-- Right-aligned Navigation & Actions -->
@@ -109,6 +128,50 @@ function isActive(href: string, pathname: string): boolean {
           )}
 
           <div class="flex items-center gap-2">
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="Switch to dark mode"
+              aria-pressed="false"
+              title="Switch to dark mode"
+              class="wb-theme-toggle inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg cursor-pointer"
+            >
+              <!-- Shown in Light Mode -> switch to Dark -->
+              <svg
+                class="wb-icon-moon h-[18px] w-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <!-- Shown in Dark Mode -> switch to Light -->
+              <svg
+                class="wb-icon-sun h-[18px] w-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+            </button>
+
             <a
               href={SITE.appUrl}
               target="_blank"
@@ -122,7 +185,7 @@ function isActive(href: string, pathname: string): boolean {
             {PRIMARY_NAV.length > 0 && (
               <details id="mobile-nav-menu" class="relative md:hidden">
                 <summary
-                  class="flex min-h-[40px] min-w-[40px] cursor-pointer list-none items-center justify-center rounded-lg border border-wb-line-strong bg-wb-surface text-wb-ink"
+                  class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-wb-line-strong bg-wb-surface text-wb-ink"
                   aria-label="Open menu"
                 >
                   <svg
@@ -169,12 +232,12 @@ function isActive(href: string, pathname: string): boolean {
       <slot />
     </main>
 
-    <footer class="wb-dark border-t border-wb-line bg-wb-canvas">
+    <footer class="border-t border-wb-line bg-wb-band">
       <div class="mx-auto max-w-[76rem] px-4 py-14 sm:px-8">
         <div class="grid gap-10 md:grid-cols-12">
           <div class="md:col-span-5 space-y-4">
             <a href={withBase('/')} class="inline-flex min-h-11 items-center no-underline" aria-label={`${SITE.name} home`}>
-              <img src={withBase('/oryn-logo.svg')} alt="" width="127" height="40" />
+              <OrynLogo class="h-10 w-auto" />
             </a>
             <p class="max-w-sm text-sm leading-relaxed text-wb-ink-2">
               {SITE.description}
@@ -235,9 +298,42 @@ function isActive(href: string, pathname: string): boolean {
     </footer>
 
     <script>
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle') as HTMLButtonElement | null;
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      const syncThemeUi = (theme: 'light' | 'dark') => {
+        root.setAttribute('data-theme', theme);
+        if (themeMeta) {
+          themeMeta.setAttribute('content', theme === 'dark' ? '#05070E' : '#FFFFFF');
+        }
+        if (themeToggle) {
+          const isDark = theme === 'dark';
+          themeToggle.setAttribute('aria-pressed', String(isDark));
+          const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+        }
+      };
+
+      const currentTheme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      syncThemeUi(currentTheme);
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('oryn-theme', next);
+          } catch {
+            // Ignore storage errors in restricted contexts
+          }
+          syncThemeUi(next);
+        });
+      }
+
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!prefersReduced && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('wb-motion-ready');
+        root.classList.add('wb-motion-ready');
         const nodes = document.querySelectorAll<HTMLElement>('[data-reveal]');
         const io = new IntersectionObserver(
           (entries) => {

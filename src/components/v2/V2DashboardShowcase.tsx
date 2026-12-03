@@ -154,7 +154,7 @@ export default function V2DashboardShowcase() {
                     onClick={() => setChartView('bar')}
                     className={`inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
                       chartView === 'bar'
-                        ? 'bg-wb-surface text-wb-ink shadow-2xs'
+                        ? 'bg-wb-cta text-white shadow-2xs'
                         : 'text-wb-ink-2 hover:text-wb-ink'
                     }`}
                   >
@@ -167,7 +167,7 @@ export default function V2DashboardShowcase() {
                     onClick={() => setChartView('line')}
                     className={`inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
                       chartView === 'line'
-                        ? 'bg-wb-surface text-wb-ink shadow-2xs'
+                        ? 'bg-wb-cta text-white shadow-2xs'
                         : 'text-wb-ink-2 hover:text-wb-ink'
                     }`}
                   >
@@ -180,7 +180,7 @@ export default function V2DashboardShowcase() {
                     onClick={() => setChartView('table')}
                     className={`inline-flex min-h-[36px] items-center gap-1 rounded-md px-2.5 py-1.5 font-semibold transition-colors cursor-pointer ${
                       chartView === 'table'
-                        ? 'bg-wb-surface text-wb-ink shadow-2xs'
+                        ? 'bg-wb-cta text-white shadow-2xs'
                         : 'text-wb-ink-2 hover:text-wb-ink'
                     }`}
                   >
@@ -233,8 +233,8 @@ export default function V2DashboardShowcase() {
                   >
                     <defs>
                       <linearGradient id="dashAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#254FC5" stopOpacity="0.16" />
-                        <stop offset="100%" stopColor="#254FC5" stopOpacity="0.01" />
+                        <stop offset="0%" stopColor="var(--color-wb-accent)" stopOpacity="0.28" />
+                        <stop offset="100%" stopColor="var(--color-wb-accent)" stopOpacity="0.01" />
                       </linearGradient>
                     </defs>
 
@@ -247,16 +247,16 @@ export default function V2DashboardShowcase() {
                           y1="66"
                           x2="436"
                           y2="66"
-                          stroke="#254FC5"
+                          stroke="var(--color-wb-accent)"
                           strokeWidth="1.25"
                           strokeDasharray="5 5"
-                          opacity="0.7"
+                          opacity="0.75"
                         />
                         <text
                           x="436"
                           y="60"
                           textAnchor="end"
-                          fill="#254FC5"
+                          fill="var(--color-wb-accent)"
                           fontSize="10"
                           fontWeight="600"
                         >
@@ -268,12 +268,12 @@ export default function V2DashboardShowcase() {
                     <path
                       d={CURVE_PATH}
                       fill="none"
-                      stroke="#254FC5"
+                      stroke="var(--color-wb-accent)"
                       strokeWidth="2.75"
                       strokeLinecap="round"
                       className="wb-line-draw"
                     />
-                    <circle cx="436" cy="38" r="4.5" fill="#254FC5" />
+                    <circle cx="436" cy="38" r="4.5" fill="var(--color-wb-accent)" />
                   </svg>
                 </div>
               )}

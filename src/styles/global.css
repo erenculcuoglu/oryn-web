@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
 /* =========================================================
-   Oryn — Unified Blue Design System + Calm Workbench Motion
-   Dark navy sky framing (#080c17 / #111c31 / #86acff) paired
-   with crisp blue-tinted light surfaces (#f5f7fc / #254fc5).
+   Oryn — Daylight-First B2B AaaS Design System + Obsidian Dark Mode
+   Default Light: Crisp white (#ffffff) & cool ice-slate (#f4f7fc)
+   bands, deep obsidian ink (#090f1d), sunlight-proof metadata
+   (#475569), electric cobalt CTAs (#2563eb), vivid blue accents
+   (#1d4ed8), and emerald live telemetry (#047857).
+   Toggle Dark ([data-theme="dark"]): Deep Obsidian Space (#05070e),
+   layered hairline cards (#0b1120), starlight ink (#f1f5ff),
+   luminous ice-blue accents (#739eff), emerald status (#34d399).
    ========================================================= */
 
 @theme {
@@ -11,84 +16,248 @@
   --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Light Blue-Tinted Workbench Palette */
-  --color-wb-canvas: #f5f7fc;
+  /* Daylight-First Architectural Surfaces */
+  --color-wb-canvas: #ffffff;
+  --color-wb-band: #f4f7fc;
   --color-wb-surface: #ffffff;
-  --color-wb-subtle: #ecf1fa;
-  --color-wb-ink: #111b31;
-  --color-wb-ink-2: #42516b;
-  --color-wb-ink-3: #566783;
-  --color-wb-line: #dbe3f2;
-  --color-wb-line-strong: #bccbe3;
+  --color-wb-subtle: #eef3fa;
 
-  /* Brand & Data Blue */
-  --color-wb-accent: #254fc5;
-  --color-wb-accent-hover: #1b3c9b;
-  --color-wb-accent-soft: #eaf0ff;
-  --color-wb-accent-line: #9bb5ec;
+  /* Sunlight-Proof Ink Hierarchy (>19:1, >10:1, >7.5:1 on white) */
+  --color-wb-ink: #090f1d;
+  --color-wb-ink-2: #334155;
+  --color-wb-ink-3: #475569;
 
-  --color-wb-data: #2451ba;
-  --color-wb-data-soft: #eaf0ff;
-  --color-wb-data-line: #9bb5ec;
+  /* Crisp 1px Slate Borders */
+  --color-wb-line: #d8e2f0;
+  --color-wb-line-strong: #b8c8e2;
 
-  /* Semantic Status Colors */
+  /* Brand Cobalt CTA & Luminous Daylight Blue Accent */
+  --color-wb-cta: #2563eb;
+  --color-wb-cta-hover: #1d4ed8;
+  --color-wb-accent: #1d4ed8;
+  --color-wb-accent-hover: #1e40af;
+  --color-wb-accent-soft: #eaf1ff;
+  --color-wb-accent-line: #b4ccfa;
+
+  --color-wb-data: #1d4ed8;
+  --color-wb-data-soft: #eaf1ff;
+  --color-wb-data-line: #b4ccfa;
+
+  /* Semantic Telemetry Status Colors (WCAG AA+ on white & tinted surfaces) */
   --color-wb-ok: #047857;
   --color-wb-ok-soft: #ecfdf5;
   --color-wb-ok-line: #a7f3d0;
-  --color-wb-warn: #b45309;
+  --color-wb-warn: #a14807;
   --color-wb-warn-soft: #fffbeb;
-  --color-wb-warn-line: #fde68a;
+  --color-wb-warn-line: #fcd34d;
   --color-wb-danger: #b91c1c;
   --color-wb-danger-soft: #fef2f2;
   --color-wb-danger-line: #fecaca;
 }
 
-:root {
+/* =========================================================
+   Light Theme Component & Surface Tokens (Default)
+   ========================================================= */
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
   --wb-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --wb-on-accent: #ffffff;
-  --wb-card-shadow: 0 1px 2px rgba(17, 27, 49, 0.04), 0 12px 32px -20px rgba(17, 27, 49, 0.14);
+  --wb-on-cta: #ffffff;
+
+  /* Theme-Aware Oryn Logo Palette (Deep Obsidian wordmark + Cobalt Orion mark) */
+  --wb-logo-arc: #2563eb;
+  --wb-logo-star-1: #2563eb;
+  --wb-logo-star-2: #1d4ed8;
+  --wb-logo-star-3: #090f1d;
+  --wb-logo-ink: #090f1d;
+
+  /* Chart Supporting Tones */
+  --wb-chart-muted: #c5d4ea;
+  --wb-chart-compare: #7c90ad;
+
+  /* Header & Navigation */
+  --wb-header-bg: rgba(255, 255, 255, 0.88);
+  --wb-nav-hover-bg: rgba(37, 99, 235, 0.07);
+  --wb-nav-active-bg: rgba(37, 99, 235, 0.1);
+
+  /* Cards, Disclosures & Dialogs */
+  --wb-card-bg: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  --wb-card-shadow:
+    0 1px 2px rgba(9, 15, 29, 0.04),
+    0 14px 36px -18px rgba(15, 35, 80, 0.13),
+    0 2px 6px -2px rgba(15, 35, 80, 0.05);
+  --wb-details-shadow: 0 1px 2px rgba(9, 15, 29, 0.04);
+  --wb-details-shadow-hover: 0 10px 24px -16px rgba(15, 35, 80, 0.16);
+  --wb-dialog-shadow:
+    0 28px 72px -18px rgba(9, 15, 29, 0.28),
+    0 4px 16px -4px rgba(9, 15, 29, 0.1);
+  --wb-dialog-backdrop: rgba(9, 15, 29, 0.44);
+
+  /* Buttons */
+  --wb-btn-primary-bg: linear-gradient(180deg, #2a6bf2 0%, #2563eb 55%, #1e56d9 100%);
+  --wb-btn-primary-bg-hover: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  --wb-btn-primary-border: rgba(29, 78, 216, 0.34);
+  --wb-btn-primary-border-hover: rgba(29, 78, 216, 0.56);
+  --wb-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 1px 2px rgba(9, 15, 29, 0.08),
+    0 8px 20px -8px rgba(37, 99, 235, 0.45);
+  --wb-btn-primary-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 4px rgba(9, 15, 29, 0.1),
+    0 12px 26px -8px rgba(29, 78, 216, 0.52);
+
+  --wb-btn-secondary-bg: #ffffff;
+  --wb-btn-secondary-bg-hover: #f4f7fc;
+  --wb-btn-secondary-border-hover: #90aad2;
+  --wb-btn-secondary-shadow: 0 1px 2px rgba(9, 15, 29, 0.05);
+
+  /* Daylight Atmospheric Icy-Blue Aura + Whisper-Thin Orion Orbital Arcs */
+  --wb-sky-aura:
+    radial-gradient(ellipse 68% 60% at 80% 10%, rgba(37, 99, 235, 0.11), transparent 66%),
+    radial-gradient(ellipse 52% 46% at 14% 6%, rgba(59, 130, 246, 0.07), transparent 64%),
+    linear-gradient(180deg, #f5f9ff 0%, #ffffff 74%);
+  --wb-sky-arcs:
+    radial-gradient(
+      ellipse 70% 108% at 78% -6%,
+      transparent 48%,
+      rgba(37, 99, 235, 0.13) 48.14%,
+      transparent 48.45%,
+      transparent 65%,
+      rgba(37, 99, 235, 0.085) 65.14%,
+      transparent 65.45%,
+      transparent 82%,
+      rgba(37, 99, 235, 0.055) 82.14%,
+      transparent 82.45%
+    );
+
+  /* Crisp Daylight Cobalt Headline Gradient */
+  --wb-text-gradient: linear-gradient(135deg, #0b1c48 0%, #1d4ed8 52%, #2563eb 100%);
 }
 
-/* Dark Navy Blue Scope (Header, Hero, Bottom CTA, Footer) */
-.wb-dark {
+/* =========================================================
+   Obsidian Space Dark Theme Override ([data-theme="dark"])
+   Unlayered :root[data-theme="dark"] cleanly overrides @theme
+   ========================================================= */
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --color-wb-canvas: #080c17;
-  --color-wb-surface: #111c31;
-  --color-wb-subtle: #182640;
-  --color-wb-ink: #f0f5ff;
-  --color-wb-ink-2: #becce5;
-  --color-wb-ink-3: #9fafd0;
-  --color-wb-line: #263853;
-  --color-wb-line-strong: #3c5274;
-  --color-wb-accent: #86acff;
-  --color-wb-accent-hover: #abc8ff;
-  --color-wb-accent-soft: #1b3059;
-  --color-wb-accent-line: #405e93;
-  --color-wb-data: #a9c7ff;
-  --color-wb-data-soft: #1b3059;
-  --color-wb-data-line: #405e93;
-  --color-wb-ok: #6ee7b7;
-  --color-wb-ok-soft: #0f2c27;
-  --color-wb-ok-line: #1f5c4e;
-  --color-wb-warn: #fcd34d;
-  --color-wb-warn-soft: #2b2110;
-  --color-wb-warn-line: #6b4e16;
-  --color-wb-danger: #fca5a5;
-  --color-wb-danger-soft: #311720;
-  --color-wb-danger-line: #7f2d3f;
-  --wb-on-accent: #0a1530;
-  --wb-card-shadow: 0 24px 80px -30px rgba(0, 0, 0, 0.78);
-  color: var(--color-wb-ink);
+
+  /* Layered Obsidian Space Surfaces */
+  --color-wb-canvas: #05070e;
+  --color-wb-band: #080c17;
+  --color-wb-surface: #0b1120;
+  --color-wb-subtle: #111a2e;
+
+  /* High-Contrast Starlight Ink Hierarchy (>18:1, >10.5:1, >7.3:1) */
+  --color-wb-ink: #f1f5ff;
+  --color-wb-ink-2: #b3c2de;
+  --color-wb-ink-3: #8da3c7;
+
+  /* Translucent Hairline Borders */
+  --color-wb-line: rgba(148, 179, 240, 0.14);
+  --color-wb-line-strong: rgba(148, 179, 240, 0.26);
+
+  /* Solid Cobalt CTA + Luminous Ice-Blue Accent */
+  --color-wb-cta: #2563eb;
+  --color-wb-cta-hover: #1d4ed8;
+  --color-wb-accent: #739eff;
+  --color-wb-accent-hover: #9bc0ff;
+  --color-wb-accent-soft: rgba(59, 130, 246, 0.15);
+  --color-wb-accent-line: rgba(115, 158, 255, 0.34);
+
+  --color-wb-data: #9cc0ff;
+  --color-wb-data-soft: rgba(59, 130, 246, 0.15);
+  --color-wb-data-line: rgba(115, 158, 255, 0.34);
+
+  /* Semantic Telemetry Status Colors */
+  --color-wb-ok: #34d399;
+  --color-wb-ok-soft: rgba(16, 185, 129, 0.14);
+  --color-wb-ok-line: rgba(52, 211, 153, 0.32);
+  --color-wb-warn: #fbbf24;
+  --color-wb-warn-soft: rgba(245, 158, 11, 0.14);
+  --color-wb-warn-line: rgba(251, 191, 36, 0.32);
+  --color-wb-danger: #f87171;
+  --color-wb-danger-soft: rgba(239, 68, 68, 0.14);
+  --color-wb-danger-line: rgba(248, 113, 113, 0.32);
+
+  /* Theme-Aware Oryn Logo Palette (Starlight wordmark + Ice-Blue Orion mark) */
+  --wb-logo-arc: #739eff;
+  --wb-logo-star-1: #739eff;
+  --wb-logo-star-2: #afc9ff;
+  --wb-logo-star-3: #f0f5ff;
+  --wb-logo-ink: #f0f5ff;
+
+  /* Chart Supporting Tones */
+  --wb-chart-muted: rgba(148, 179, 240, 0.24);
+  --wb-chart-compare: rgba(169, 189, 224, 0.58);
+
+  /* Header & Navigation */
+  --wb-header-bg: rgba(5, 7, 14, 0.82);
+  --wb-nav-hover-bg: rgba(148, 179, 240, 0.09);
+  --wb-nav-active-bg: rgba(148, 179, 240, 0.12);
+
+  /* Top-Lit Obsidian Cards, Disclosures & Dialogs */
+  --wb-card-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(9, 14, 27, 0.97) 100%);
+  --wb-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 24px 64px -28px rgba(0, 0, 0, 0.85);
+  --wb-details-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --wb-details-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 34px -20px rgba(0, 0, 0, 0.75);
+  --wb-dialog-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 28px 80px -16px rgba(0, 0, 0, 0.85);
+  --wb-dialog-backdrop: rgba(2, 4, 10, 0.72);
+
+  /* Buttons */
+  --wb-btn-primary-bg: linear-gradient(180deg, #2b68ed 0%, #2563eb 100%);
+  --wb-btn-primary-bg-hover: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  --wb-btn-primary-border: rgba(147, 197, 253, 0.28);
+  --wb-btn-primary-border-hover: rgba(147, 197, 253, 0.45);
+  --wb-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 28px -10px rgba(37, 99, 235, 0.65);
+  --wb-btn-primary-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 34px -10px rgba(37, 99, 235, 0.82);
+
+  --wb-btn-secondary-bg: rgba(17, 26, 46, 0.82);
+  --wb-btn-secondary-bg-hover: rgba(25, 38, 66, 0.94);
+  --wb-btn-secondary-border-hover: rgba(148, 179, 240, 0.42);
+  --wb-btn-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Obsidian Space Aura + Starlight Orbital Arcs */
+  --wb-sky-aura:
+    radial-gradient(ellipse 68% 58% at 78% 12%, rgba(37, 99, 235, 0.22), transparent 68%),
+    radial-gradient(ellipse 48% 42% at 18% 8%, rgba(115, 158, 255, 0.08), transparent 65%),
+    linear-gradient(180deg, #070b16 0%, #05070e 100%);
+  --wb-sky-arcs:
+    radial-gradient(
+      ellipse 70% 108% at 78% -6%,
+      transparent 48%,
+      rgba(115, 158, 255, 0.13) 48.12%,
+      transparent 48.4%,
+      transparent 65%,
+      rgba(115, 158, 255, 0.08) 65.12%,
+      transparent 65.4%,
+      transparent 82%,
+      rgba(115, 158, 255, 0.05) 82.12%,
+      transparent 82.4%
+    );
+
+  /* Luminous Starlight-to-Ice Headline Gradient */
+  --wb-text-gradient: linear-gradient(135deg, #e8f0ff 0%, #92b8ff 55%, #6394ff 100%);
 }
 
-/* Dark Navy Sky Backdrop */
+/* =========================================================
+   Atmospheric Aura + Subtle Orion Orbital Arcs (Hero & CTA)
+   ========================================================= */
 .wb-sky {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 84% 20%, #1a3463, transparent 69%),
-    linear-gradient(150deg, #111b32, var(--color-wb-canvas) 68%);
+  background-color: var(--color-wb-canvas);
+  background-image: var(--wb-sky-aura);
 }
 
 .wb-sky::before {
@@ -97,28 +266,20 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 10% 14%, #92b6ff 1px, transparent 2px),
-    radial-gradient(circle at 33% 10%, #a6c4ff 0.8px, transparent 1.5px),
-    radial-gradient(circle at 47% 76%, #86acff 1px, transparent 2px),
-    radial-gradient(circle at 51% 59%, #a9c7ff 1.4px, transparent 2.3px),
-    radial-gradient(circle at 55% 42%, #e0ebff 1.8px, transparent 3px),
-    radial-gradient(circle at 93% 18%, #86acff 1px, transparent 2px),
-    radial-gradient(circle at 95% 83%, #9bbcff 1px, transparent 2px),
-    radial-gradient(
-      ellipse 73% 110% at 78% -5%,
-      transparent 48%,
-      #779eee25 48.15%,
-      transparent 48.45%,
-      transparent 64%,
-      #779eee20 64.15%,
-      transparent 64.45%,
-      transparent 81%,
-      #779eee19 81.15%,
-      transparent 81.45%
-    );
+  background-image: var(--wb-sky-arcs);
 }
 
+/* Theme-Aware Headline Accent Gradient */
+.wb-text-gradient {
+  background-image: var(--wb-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   Base Document & Typography
+   ========================================================= */
 html {
   background-color: var(--color-wb-canvas);
   color: var(--color-wb-ink);
@@ -144,7 +305,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.024em;
+  letter-spacing: -0.025em;
   color: var(--color-wb-ink);
 }
 
@@ -161,7 +322,7 @@ h4 {
 }
 
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2.5px solid var(--color-wb-accent);
+  outline: 2px solid var(--color-wb-accent);
   outline-offset: 2px;
 }
 
@@ -171,8 +332,8 @@ h4 {
   inset-inline-start: 1rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--color-wb-ink);
-  color: #ffffff;
+  background-color: var(--color-wb-cta);
+  color: var(--wb-on-cta);
   border-radius: 0.5rem;
   font-weight: 600;
   text-decoration: none;
@@ -181,49 +342,96 @@ h4 {
   inset-block-start: 1rem;
 }
 
-/* Primary & Secondary Buttons (auto-adapt across light & .wb-dark) */
+/* =========================================================
+   Buttons & Theme Toggle
+   ========================================================= */
 .wb-btn-primary {
-  background-color: var(--color-wb-accent);
-  color: var(--wb-on-accent);
-  transition: background-color 160ms ease, transform 160ms var(--wb-ease), box-shadow 160ms ease;
+  background-color: var(--color-wb-cta);
+  background-image: var(--wb-btn-primary-bg);
+  color: var(--wb-on-cta);
+  border: 1px solid var(--wb-btn-primary-border);
+  box-shadow: var(--wb-btn-primary-shadow);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--wb-ease),
+    box-shadow 160ms ease;
 }
 .wb-btn-primary:hover {
-  background-color: var(--color-wb-accent-hover);
+  background-color: var(--color-wb-cta-hover);
+  background-image: var(--wb-btn-primary-bg-hover);
+  border-color: var(--wb-btn-primary-border-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px -8px rgba(37, 79, 197, 0.42);
+  box-shadow: var(--wb-btn-primary-shadow-hover);
 }
 .wb-btn-primary:active {
   transform: translateY(0);
 }
 
 .wb-btn-secondary {
-  background-color: var(--color-wb-surface);
+  background-color: var(--wb-btn-secondary-bg);
   color: var(--color-wb-ink);
   border: 1px solid var(--color-wb-line-strong);
-  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--wb-ease);
+  box-shadow: var(--wb-btn-secondary-shadow);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--wb-ease);
 }
 .wb-btn-secondary:hover {
-  background-color: var(--color-wb-subtle);
+  background-color: var(--wb-btn-secondary-bg-hover);
+  border-color: var(--wb-btn-secondary-border-hover);
 }
 
-/* Workbench Card Elevation */
+/* Zero-FOUC Pure-CSS Theme Toggle Icons */
+.wb-theme-toggle {
+  background-color: var(--wb-btn-secondary-bg);
+  color: var(--color-wb-ink-2);
+  border: 1px solid var(--color-wb-line-strong);
+  box-shadow: var(--wb-btn-secondary-shadow);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.wb-theme-toggle:hover {
+  color: var(--color-wb-ink);
+  background-color: var(--wb-btn-secondary-bg-hover);
+  border-color: var(--wb-btn-secondary-border-hover);
+}
+.wb-theme-toggle .wb-icon-sun {
+  display: none;
+}
+.wb-theme-toggle .wb-icon-moon {
+  display: block;
+}
+:root[data-theme="dark"] .wb-theme-toggle .wb-icon-sun {
+  display: block;
+}
+:root[data-theme="dark"] .wb-theme-toggle .wb-icon-moon {
+  display: none;
+}
+
+/* =========================================================
+   Elevated Architectural Workbench Card
+   ========================================================= */
 .wb-card {
   background-color: var(--color-wb-surface);
+  background-image: var(--wb-card-bg);
   border: 1px solid var(--color-wb-line);
   box-shadow: var(--wb-card-shadow);
 }
 
-.wb-dark .wb-card {
-  border-color: var(--color-wb-line-strong);
-}
-
-/* Sticky Dark Navy Header */
+/* =========================================================
+   Sticky Translucent Glass Header
+   ========================================================= */
 .wb-header {
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
-  background-color: color-mix(in srgb, var(--color-wb-canvas) 92%, transparent);
-  backdrop-filter: blur(12px);
+  background-color: var(--wb-header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-block-end: 1px solid var(--color-wb-line);
 }
 
@@ -245,20 +453,31 @@ h4 {
 
 .wb-nav-link:hover {
   color: var(--color-wb-ink);
-  background-color: var(--color-wb-subtle);
+  background-color: var(--wb-nav-hover-bg);
 }
 
 .wb-nav-link[aria-current="page"] {
   color: var(--color-wb-ink);
   font-weight: 600;
-  background-color: var(--color-wb-subtle);
+  background-color: var(--wb-nav-active-bg);
 }
 
-/* Native Details Disclosures (FAQ Accordions) */
+/* =========================================================
+   Native Details Disclosures (FAQ Accordions)
+   ========================================================= */
 .oryn-details {
   border: 1px solid var(--color-wb-line);
-  border-radius: 0.75rem;
-  background: var(--color-wb-surface);
+  border-radius: 0.875rem;
+  background-color: var(--color-wb-surface);
+  background-image: var(--wb-card-bg);
+  box-shadow: var(--wb-details-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.oryn-details:hover,
+.oryn-details[open] {
+  border-color: var(--color-wb-line-strong);
+  box-shadow: var(--wb-details-shadow-hover);
 }
 
 .oryn-details summary {
@@ -280,10 +499,11 @@ h4 {
 
 .oryn-details[open] .oryn-details-chevron {
   transform: rotate(180deg);
+  color: var(--color-wb-accent);
 }
 
 .oryn-details-chevron {
-  transition: transform 180ms ease;
+  transition: transform 180ms ease, color 180ms ease;
   flex-shrink: 0;
 }
 
@@ -461,9 +681,9 @@ dialog.wb-dialog {
   max-block-size: 86dvh;
   border: 1px solid var(--color-wb-line-strong);
   border-radius: 1rem;
-  background: var(--color-wb-surface);
+  background-color: var(--color-wb-surface);
   color: var(--color-wb-ink);
-  box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.28);
+  box-shadow: var(--wb-dialog-shadow);
   opacity: 0;
   transform: translateY(6px) scale(0.985);
   transition:
@@ -493,8 +713,8 @@ dialog.wb-dialog[open] {
 }
 
 dialog.wb-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px);
+  background: var(--wb-dialog-backdrop);
+  backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
   opacity: 0;

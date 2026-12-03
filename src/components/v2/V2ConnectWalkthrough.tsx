@@ -411,7 +411,7 @@ export default function V2ConnectWalkthrough() {
                           checked={checked}
                           onChange={() => toggleTable(tbl.id)}
                           aria-label={`Include ${tbl.name}`}
-                          className="h-4 w-4 rounded accent-[var(--color-wb-accent)] cursor-pointer"
+                          className="h-4 w-4 rounded accent-wb-cta cursor-pointer"
                         />
                         <button
                           type="button"

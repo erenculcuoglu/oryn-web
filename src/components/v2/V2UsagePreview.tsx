@@ -116,7 +116,7 @@ export default function V2UsagePreview() {
                 onClick={() => setPeriod(key)}
                 className={`min-h-[36px] rounded-md px-3 py-1.5 font-semibold capitalize transition-colors cursor-pointer ${
                   active
-                    ? 'bg-wb-accent text-white'
+                    ? 'bg-wb-cta text-white'
                     : 'text-wb-ink-2 hover:text-wb-ink'
                 }`}
               >

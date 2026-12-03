@@ -44,8 +44,8 @@ const TABS: readonly TabMeta[] = [
     id: 'bars',
     label: 'Visual Ranking',
     format: 'Table with inline bars',
-    question: 'What were our top 5 products by revenue in 2025?',
-    followUp: 'Show monthly revenue for these 5 products in 2025',
+    question: 'What were our top 5 SKUs by revenue in 2025?',
+    followUp: 'Show monthly revenue for these 5 SKUs in 2025',
     icon: BarChart3,
   },
   {
@@ -59,7 +59,7 @@ const TABS: readonly TabMeta[] = [
   {
     id: 'forecast',
     label: 'Forecast & Advice',
-    format: '30-day forecast + action plan',
+    format: 'Analysis + action plan',
     question: 'Which products are at risk of stockout next month, and how much should we reorder?',
     followUp: 'Alert me whenever any top product falls below 14 days of stock',
     icon: Sparkles,
@@ -219,7 +219,7 @@ export default function V2CapabilitiesShowcase() {
             <div className="rounded-xl border border-wb-accent-line bg-wb-accent-soft/65 px-4 py-2.5 text-sm font-semibold text-wb-ink">
               “{TABS[0].question}”
             </div>
-            <span className="rounded-full border border-wb-line bg-wb-subtle px-3 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
+            <span className="rounded-lg border border-wb-line bg-wb-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
               Auto-selected · {TABS[0].format}
             </span>
           </div>
@@ -239,7 +239,10 @@ export default function V2CapabilitiesShowcase() {
                 <span className="font-bold text-wb-ink">Monthly sales: 2024 vs. 2025</span>
                 <div className="flex items-center gap-3 text-[11px] text-wb-ink-3">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-wb-line-strong" />
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: 'var(--wb-chart-compare)' }}
+                    />
                     2024
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-semibold text-wb-ink">
@@ -282,8 +285,7 @@ export default function V2CapabilitiesShowcase() {
 
                 <polyline
                   fill="none"
-                  stroke="currentColor"
-                  className="text-wb-line-strong"
+                  stroke="var(--wb-chart-compare)"
                   strokeWidth="2"
                   strokeLinejoin="round"
                   points={LINE_2024}
@@ -364,7 +366,7 @@ export default function V2CapabilitiesShowcase() {
             <div className="rounded-xl border border-wb-accent-line bg-wb-accent-soft/65 px-4 py-2.5 text-sm font-semibold text-wb-ink">
               “{TABS[1].question}”
             </div>
-            <span className="rounded-full border border-wb-line bg-wb-subtle px-3 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
+            <span className="rounded-lg border border-wb-line bg-wb-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
               Auto-selected · {TABS[1].format}
             </span>
           </div>
@@ -420,13 +422,13 @@ export default function V2CapabilitiesShowcase() {
             <div className="rounded-xl border border-wb-accent-line bg-wb-accent-soft/65 px-4 py-2.5 text-sm font-semibold text-wb-ink">
               “{TABS[2].question}”
             </div>
-            <span className="rounded-full border border-wb-line bg-wb-subtle px-3 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
+            <span className="rounded-lg border border-wb-line bg-wb-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
               Auto-selected · {TABS[2].format}
             </span>
           </div>
 
           <p className="text-sm leading-relaxed text-wb-ink-2">
-            The top 5 products by revenue in 2025 were led by{' '}
+            The top 5 SKUs by revenue in 2025 were led by{' '}
             <strong className="text-wb-ink">Enterprise Wi-Fi AP (SKU DEL-6282)</strong> with{' '}
             <strong className="text-wb-ink">2,071,960.58</strong> in net revenue.
           </p>
@@ -482,7 +484,7 @@ export default function V2CapabilitiesShowcase() {
             <div className="rounded-xl border border-wb-accent-line bg-wb-accent-soft/65 px-4 py-2.5 text-sm font-semibold text-wb-ink">
               “{TABS[3].question}”
             </div>
-            <span className="rounded-full border border-wb-line bg-wb-subtle px-3 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
+            <span className="rounded-lg border border-wb-line bg-wb-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
               Auto-selected · {TABS[3].format}
             </span>
           </div>
@@ -553,8 +555,8 @@ export default function V2CapabilitiesShowcase() {
             <div className="rounded-xl border border-wb-accent-line bg-wb-accent-soft/65 px-4 py-2.5 text-sm font-semibold text-wb-ink">
               “{TABS[4].question}”
             </div>
-            <span className="rounded-full border border-wb-line bg-wb-subtle px-3 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
-              Auto-selected · {TABS[4].format}
+            <span className="rounded-lg border border-wb-line bg-wb-subtle px-2.5 py-1 font-mono text-[11px] font-medium text-wb-ink-2">
+              {TABS[4].format}
             </span>
           </div>
 

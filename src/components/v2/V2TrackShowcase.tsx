@@ -61,15 +61,16 @@ export default function V2TrackShowcase() {
               y1="66"
               x2="368"
               y2="66"
-              stroke="#94A3B8"
+              stroke="var(--color-wb-warn)"
               strokeWidth="1.25"
               strokeDasharray="5 5"
+              opacity="0.75"
             />
             <text
               x="364"
               y="60"
               textAnchor="end"
-              fill="#566783"
+              fill="var(--color-wb-warn)"
               fontSize="10"
               fontWeight="600"
             >
@@ -79,19 +80,19 @@ export default function V2TrackShowcase() {
             <path
               d={ALERT_CURVE}
               fill="none"
-              stroke="#254FC5"
+              stroke="var(--color-wb-accent)"
               strokeWidth="2.5"
               strokeLinecap="round"
               className="wb-line-draw"
             />
 
-            <circle cx="278" cy="82" r="9" fill="rgba(37, 79, 197, 0.14)" />
-            <circle cx="278" cy="82" r="4.5" fill="#254FC5" />
+            <circle cx="278" cy="82" r="9" fill="var(--color-wb-warn)" fillOpacity="0.22" />
+            <circle cx="278" cy="82" r="4.5" fill="var(--color-wb-warn)" />
             <text
               x="278"
               y="102"
               textAnchor="middle"
-              fill="#254FC5"
+              fill="var(--color-wb-warn)"
               fontSize="10"
               fontWeight="600"
             >

@@ -113,7 +113,7 @@ export default function V2ShareAnswerPreview() {
                 onClick={handleEmailTab}
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors cursor-pointer ${
                   action === 'email'
-                    ? 'border-wb-accent bg-wb-accent text-white'
+                    ? 'border-wb-cta bg-wb-cta text-white'
                     : 'border-wb-line-strong bg-wb-surface text-wb-ink-2 hover:bg-wb-subtle hover:text-wb-ink'
                 }`}
               >
